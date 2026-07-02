@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCA Exam Prep — Flashcards</title>
+    <script src="js/theme-init.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>CCA-F Exam Preparation</h1>
+        <nav class="site-nav" id="site-nav"></nav>
+        <div class="search-box">
+            <input type="search" id="global-search" class="search-input" placeholder="Search…">
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </header>
+
+    <div class="main-container with-sidebar">
+        <aside class="sidebar">
+            <div class="domain-selector">
+                <h3>Select Domain</h3>
+                <ul class="domain-list" id="domain-list"></ul>
+            </div>
+            <p id="due-badge" style="margin-top:1rem;font-size:0.875rem;color:var(--accent-primary);"></p>
+        </aside>
+
+        <div class="content-area">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+                <div class="study-modes" id="study-modes">
+                    <button class="mode-btn active" data-mode="flashcard">Flashcard</button>
+                    <button class="mode-btn" data-mode="list">List</button>
+                    <button class="mode-btn" data-mode="quiz">Quiz Shuffle</button>
+                    <button class="mode-btn" data-mode="review">Review Due</button>
+                </div>
+                <div style="font-size:0.875rem;color:var(--text-secondary);">
+                    <span id="progress-text">0 / 0</span> · Viewed: <span id="viewed-count">0</span> · Rated: <span id="rated-count">0</span>
+                </div>
+            </div>
+
+            <div class="progress-bar" style="margin-bottom:30px;"><div class="progress-fill" id="progress-fill"></div></div>
+
+            <div class="card-container" id="card-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-face card-front">
+                        <div class="card-header">
+                            <span class="badge" id="card-badge"></span>
+                            <span class="card-number" id="card-number" style="font-family:var(--font-mono);font-size:0.875rem;color:var(--text-muted);"></span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-question" id="card-question"></div>
+                        </div>
+                        <div class="flip-hint">Click or press Space to flip</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <div class="card-header">
+                            <span class="badge" id="card-badge-back"></span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-answer" id="card-answer"></div>
+                        </div>
+                        <div class="flip-hint">Rate difficulty below</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-list-view panel" id="list-view"></div>
+
+            <div class="controls" id="flashcard-controls" style="margin-top:1.5rem;">
+                <div class="nav-buttons">
+                    <button class="btn" id="prev-btn">← Previous</button>
+                    <button class="btn btn-primary" id="next-btn">Next →</button>
+                </div>
+                <div class="difficulty-selector">
+                    <button class="difficulty-btn" data-level="hard">Hard</button>
+                    <button class="difficulty-btn" data-level="medium">Medium</button>
+                    <button class="difficulty-btn" data-level="easy">Easy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { renderNav } from './js/nav.js';
+        import { loadState, updateState } from './js/storage.js';
+        import { scheduleNext, getDueCards, getDueCount } from './js/srs.js';
+
+        renderNav('flashcards.html');
+
+        let allCards = [];
+        let currentCards = [];
+        let currentIndex = 0;
+        let currentDomain = 'all';
+        let currentMode = 'flashcard';
+        let meta = null;
+
+        const flashcard = document.getElementById('flashcard');
+        const params = new URLSearchParams(location.search);
+
+        async function init() {
+            const [cardsRes, metaRes] = await Promise.all([
+                fetch('data/cards.json'),
+                fetch('data/course-meta.json'),
+            ]);
+            allCards = await cardsRes.json();
+            meta = await metaRes.json();
+
+            const state = loadState();
+            currentDomain = params.get('domain') || state.flashcards.currentDomain || 'all';
+
+            const cardId = params.get('id');
+            renderDomainList();
+            filterCards();
+
+            if (cardId) {
+                const idx = currentCards.findIndex((c) => c.id === cardId);
+                if (idx >= 0) currentIndex = idx;
+            } else {
+                currentIndex = state.flashcards.currentIndex || 0;
+            }
+
+            setupEvents();
+            updateDisplay();
+            updateDueBadge();
+        }
+
+        function renderDomainList() {
+            const counts = {};
+            allCards.forEach((c) => { counts[c.domainKey] = (counts[c.domainKey] || 0) + 1; });
+
+            const domains = [
+                { key: 'all', name: 'All Domains', count: allCards.length },
+                ...meta.domains.map((d) => ({
+                    key: `d${d.id}`,
+                    name: `Domain ${d.id}: ${d.name.split(' ').slice(0, 2).join(' ')}`,
+                    count: counts[`d${d.id}`] || 0,
+                    weight: d.weight,
+                })),
+            ];
+
+            document.getElementById('domain-list').innerHTML = domains.map((d) => `
+                <li class="domain-item${currentDomain === d.key ? ' active' : ''}" data-domain="${d.key}">
+                    <div class="domain-color ${d.key === 'all' ? '' : d.key}"></div>
+                    <div>
+                        <div class="domain-name">${d.name}</div>
+                        <div class="domain-progress">${d.weight ? `${d.weight}% • ` : ''}${d.count} cards</div>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        function filterCards() {
+            const state = loadState();
+            if (currentDomain === 'all') {
+                currentCards = [...allCards];
+            } else {
+                currentCards = allCards.filter((c) => c.domainKey === currentDomain);
+            }
+
+            if (currentMode === 'review') {
+                currentCards = getDueCards(currentCards, state.flashcards.ratings, state.flashcards.due);
+            }
+
+            if (currentIndex >= currentCards.length) currentIndex = Math.max(0, currentCards.length - 1);
+        }
+
+        function setupEvents() {
+            flashcard.addEventListener('click', () => {
+                flashcard.classList.toggle('flipped');
+                if (flashcard.classList.contains('flipped')) markViewed();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space') { e.preventDefault(); flashcard.classList.toggle('flipped'); if (flashcard.classList.contains('flipped')) markViewed(); }
+                else if (e.code === 'ArrowRight') nextCard();
+                else if (e.code === 'ArrowLeft') prevCard();
+            });
+
+            document.getElementById('domain-list').addEventListener('click', (e) => {
+                const item = e.target.closest('.domain-item');
+                if (!item) return;
+                currentDomain = item.dataset.domain;
+                document.querySelectorAll('.domain-item').forEach((i) => i.classList.toggle('active', i === item));
+                currentIndex = 0;
+                filterCards();
+                updateDisplay();
+                updateDueBadge();
+                persistUi();
+            });
+
+            document.getElementById('study-modes').addEventListener('click', (e) => {
+                const btn = e.target.closest('.mode-btn');
+                if (!btn) return;
+                document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentMode = btn.dataset.mode;
+                if (currentMode === 'quiz') {
+                    currentCards = [...currentCards].sort(() => Math.random() - 0.5);
+                    currentIndex = 0;
+                } else {
+                    filterCards();
+                }
+                setModeUi(currentMode);
+                updateDisplay();
+            });
+
+            document.getElementById('prev-btn').addEventListener('click', prevCard);
+            document.getElementById('next-btn').addEventListener('click', nextCard);
+
+            document.querySelectorAll('.difficulty-btn').forEach((btn) => {
+                btn.addEventListener('click', () => rateCard(btn.dataset.level));
+            });
+        }
+
+        function setModeUi(mode) {
+            const container = document.getElementById('card-container');
+            const list = document.getElementById('list-view');
+            const controls = document.getElementById('flashcard-controls');
+            if (mode === 'list') {
+                container.classList.add('hidden');
+                list.classList.add('active');
+                controls.style.display = 'none';
+                renderList();
+            } else {
+                container.classList.remove('hidden');
+                list.classList.remove('active');
+                controls.style.display = 'flex';
+            }
+        }
+
+        function renderList() {
+            document.getElementById('list-view').innerHTML = currentCards.map((card, i) => `
+                <div class="card-list-item" data-index="${i}">
+                    <span class="badge ${card.domainKey}">${card.domainName}</span>
+                    <div style="margin-top:0.5rem;">${card.question}</div>
+                </div>
+            `).join('');
+            document.getElementById('list-view').addEventListener('click', (e) => {
+                const item = e.target.closest('.card-list-item');
+                if (!item) return;
+                currentIndex = Number(item.dataset.index);
+                currentMode = 'flashcard';
+                document.querySelector('[data-mode="flashcard"]').classList.add('active');
+                document.querySelector('[data-mode="list"]').classList.remove('active');
+                setModeUi('flashcard');
+                updateDisplay();
+            }, { once: true });
+        }
+
+        function markViewed() {
+            const card = currentCards[currentIndex];
+            if (!card) return;
+            updateState((s) => { s.flashcards.viewed[card.id] = true; });
+            updateStats();
+        }
+
+        function rateCard(level) {
+            const card = currentCards[currentIndex];
+            if (!card) return;
+            updateState((s) => {
+                s.flashcards.ratings[card.id] = level;
+                s.flashcards.due[card.id] = scheduleNext(level);
+                s.flashcards.viewed[card.id] = true;
+            });
+            document.querySelectorAll('.difficulty-btn').forEach((b) => {
+                b.classList.toggle('active', b.dataset.level === level);
+            });
+            updateStats();
+            updateDueBadge();
+        }
+
+        function updateDisplay() {
+            const card = currentCards[currentIndex];
+            if (!card) {
+                document.getElementById('card-question').textContent = currentMode === 'review' ? 'No cards due for review!' : 'No cards in this filter.';
+                return;
+            }
+
+            flashcard.classList.remove('flipped');
+            const badge = `badge ${card.domainKey}`;
+            document.getElementById('card-badge').className = badge;
+            document.getElementById('card-badge').textContent = card.domainName;
+            document.getElementById('card-badge-back').className = badge;
+            document.getElementById('card-badge-back').textContent = card.domainName;
+            document.getElementById('card-number').textContent = `${currentIndex + 1} / ${currentCards.length}`;
+            document.getElementById('card-question').textContent = card.question;
+            document.getElementById('card-answer').innerHTML = card.answer;
+
+            const pct = ((currentIndex + 1) / currentCards.length) * 100;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+            document.getElementById('progress-text').textContent = `${currentIndex + 1} / ${currentCards.length}`;
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            document.getElementById('next-btn').disabled = currentIndex >= currentCards.length - 1;
+
+            document.querySelectorAll('.difficulty-btn').forEach((b) => b.classList.remove('active'));
+
+            persistUi();
+            updateStats();
+        }
+
+        function updateStats() {
+            const state = loadState();
+            document.getElementById('viewed-count').textContent = Object.keys(state.flashcards.viewed).length;
+            document.getElementById('rated-count').textContent = Object.keys(state.flashcards.ratings).length;
+        }
+
+        function updateDueBadge() {
+            const state = loadState();
+            const pool = currentDomain === 'all' ? allCards : allCards.filter((c) => c.domainKey === currentDomain);
+            const due = getDueCount(pool, state.flashcards.ratings, state.flashcards.due);
+            document.getElementById('due-badge').textContent = due ? `${due} due for review` : '';
+        }
+
+        function persistUi() {
+            updateState((s) => {
+                s.flashcards.currentDomain = currentDomain;
+                s.flashcards.currentIndex = currentIndex;
+            });
+        }
+
+        function nextCard() {
+            if (currentIndex < currentCards.length - 1) { currentIndex++; updateDisplay(); }
+        }
+
+        function prevCard() {
+            if (currentIndex > 0) { currentIndex--; updateDisplay(); }
+        }
+
+        init();
+    </script>
+</body>
+</html>

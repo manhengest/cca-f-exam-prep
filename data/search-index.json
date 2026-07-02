@@ -1,0 +1,2746 @@
+[
+  {
+    "id": "course-1",
+    "title": "Day 1: Agentic Architecture: Loops",
+    "body": "D1",
+    "type": "course",
+    "url": "reader.html?file=01_day1_agentic_loops.md"
+  },
+  {
+    "id": "course-2",
+    "title": "Day 2: Multi-Agent Systems",
+    "body": "D1",
+    "type": "course",
+    "url": "reader.html?file=02_day2_multiagent.md"
+  },
+  {
+    "id": "course-3",
+    "title": "Day 3: Claude Code Configuration",
+    "body": "D3",
+    "type": "course",
+    "url": "reader.html?file=03_day3_claude_code.md"
+  },
+  {
+    "id": "course-4",
+    "title": "Day 4: Prompt Engineering",
+    "body": "D4",
+    "type": "course",
+    "url": "reader.html?file=04_day4_prompt_engineering.md"
+  },
+  {
+    "id": "course-5",
+    "title": "Day 5: Tool Design & MCP",
+    "body": "D2",
+    "type": "course",
+    "url": "reader.html?file=05_day5_tool_design_mcp.md"
+  },
+  {
+    "id": "course-6",
+    "title": "Day 6: Context & Reliability",
+    "body": "D5",
+    "type": "course",
+    "url": "reader.html?file=06_day6_context_reliability.md"
+  },
+  {
+    "id": "course-7",
+    "title": "Day 7: Integration & Exam Strategy",
+    "body": "Integration",
+    "type": "course",
+    "url": "reader.html?file=07_day7_integration_exam.md"
+  },
+  {
+    "id": "d1-1",
+    "title": "What determines when to continue vs stop an agentic loop?",
+    "body": "Domain 1: Agentic Architecture 1",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d1-1"
+  },
+  {
+    "id": "d1-2",
+    "title": "How do you implement a programmatic prerequisite for critical business rules?",
+    "body": "Domain 1: Agentic Architecture 2",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d1-2"
+  },
+  {
+    "id": "d1-3",
+    "title": "What is the hub-and-spoke architecture in multi-agent systems?",
+    "body": "Domain 1: Agentic Architecture 3",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d1-3"
+  },
+  {
+    "id": "d1-4",
+    "title": "How do you spawn parallel subagents?",
+    "body": "Domain 1: Agentic Architecture 4",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d1-4"
+  },
+  {
+    "id": "d1-5",
+    "title": "What's the difference between prompt chaining and dynamic decomposition?",
+    "body": "Domain 1: Agentic Architecture 5",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d1-5"
+  },
+  {
+    "id": "d1-6",
+    "title": "How do you manage session state and resumption?",
+    "body": "Domain 1: Agentic Architecture 6",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d1-6"
+  },
+  {
+    "id": "d1-7",
+    "title": "What's the most reliable way to handle multi-concern customer requests?",
+    "body": "Domain 1: Agentic Architecture 7",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d1-7"
+  },
+  {
+    "id": "d1-8",
+    "title": "How should you structure handoff summaries for escalation?",
+    "body": "Domain 1: Agentic Architecture 8",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d1-8"
+  },
+  {
+    "id": "d1-9",
+    "title": "What's the risk of overly narrow task decomposition by the coordinator?",
+    "body": "Domain 1: Agentic Architecture 9",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d1-9"
+  },
+  {
+    "id": "d2-1",
+    "title": "What makes an effective tool description?",
+    "body": "Domain 2: Tool Design & MCP 1",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d2-1"
+  },
+  {
+    "id": "d2-2",
+    "title": "How do you handle structured error responses in MCP tools?",
+    "body": "Domain 2: Tool Design & MCP 2",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d2-2"
+  },
+  {
+    "id": "d2-3",
+    "title": "What's the optimal number of tools per agent?",
+    "body": "Domain 2: Tool Design & MCP 3",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d2-3"
+  },
+  {
+    "id": "d2-4",
+    "title": "What are the tool_choice configuration options?",
+    "body": "Domain 2: Tool Design & MCP 4",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d2-4"
+  },
+  {
+    "id": "d2-5",
+    "title": "Where should MCP servers be configured?",
+    "body": "Domain 2: Tool Design & MCP 5",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d2-5"
+  },
+  {
+    "id": "d2-6",
+    "title": "When should you use MCP resources vs tools?",
+    "body": "Domain 2: Tool Design & MCP 6",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d2-6"
+  },
+  {
+    "id": "d2-7",
+    "title": "How do you select between built-in tools (Read, Write, Edit, Bash, Grep, Glob)?",
+    "body": "Domain 2: Tool Design & MCP 7",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d2-7"
+  },
+  {
+    "id": "d3-1",
+    "title": "What's the CLAUDE.md configuration hierarchy?",
+    "body": "Domain 3: Claude Code 1",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d3-1"
+  },
+  {
+    "id": "d3-2",
+    "title": "How do you organize topic-specific rules?",
+    "body": "Domain 3: Claude Code 2",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d3-2"
+  },
+  {
+    "id": "d3-3",
+    "title": "Where should custom slash commands be created?",
+    "body": "Domain 3: Claude Code 3",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d3-3"
+  },
+  {
+    "id": "d3-4",
+    "title": "What's the SKILL.md frontmatter configuration?",
+    "body": "Domain 3: Claude Code 4",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d3-4"
+  },
+  {
+    "id": "d3-5",
+    "title": "When should you use plan mode vs direct execution?",
+    "body": "Domain 3: Claude Code 5",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d3-5"
+  },
+  {
+    "id": "d3-6",
+    "title": "What's the Explore subagent used for?",
+    "body": "Domain 3: Claude Code 6",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d3-6"
+  },
+  {
+    "id": "d3-7",
+    "title": "What are effective iterative refinement techniques?",
+    "body": "Domain 3: Claude Code 7",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d3-7"
+  },
+  {
+    "id": "d3-8",
+    "title": "How do you integrate Claude Code into CI/CD pipelines?",
+    "body": "Domain 3: Claude Code 8",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d3-8"
+  },
+  {
+    "id": "d4-1",
+    "title": "What's the most effective way to improve prompt precision?",
+    "body": "Domain 4: Prompt Engineering 1",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d4-1"
+  },
+  {
+    "id": "d4-2",
+    "title": "How do few-shot examples improve output consistency?",
+    "body": "Domain 4: Prompt Engineering 2",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d4-2"
+  },
+  {
+    "id": "d4-3",
+    "title": "What's the most reliable approach for guaranteed structured output?",
+    "body": "Domain 4: Prompt Engineering 3",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d4-3"
+  },
+  {
+    "id": "d4-4",
+    "title": "How do you implement validation-retry loops?",
+    "body": "Domain 4: Prompt Engineering 4",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d4-4"
+  },
+  {
+    "id": "d4-5",
+    "title": "When is the Message Batches API appropriate?",
+    "body": "Domain 4: Prompt Engineering 5",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d4-5"
+  },
+  {
+    "id": "d4-6",
+    "title": "How do you design multi-pass review architectures?",
+    "body": "Domain 4: Prompt Engineering 6",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d4-6"
+  },
+  {
+    "id": "d5-1",
+    "title": "What are the risks of progressive summarization?",
+    "body": "Domain 5: Context Management 1",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d5-1"
+  },
+  {
+    "id": "d5-2",
+    "title": "What's the 'lost in the middle' effect?",
+    "body": "Domain 5: Context Management 2",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d5-2"
+  },
+  {
+    "id": "d5-3",
+    "title": "When should you escalate to human agents?",
+    "body": "Domain 5: Context Management 3",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d5-3"
+  },
+  {
+    "id": "d5-4",
+    "title": "How do you propagate errors in multi-agent systems?",
+    "body": "Domain 5: Context Management 4",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d5-4"
+  },
+  {
+    "id": "d5-5",
+    "title": "How do you manage context in large codebase exploration?",
+    "body": "Domain 5: Context Management 5",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d5-5"
+  },
+  {
+    "id": "d5-6",
+    "title": "How do you design human review workflows?",
+    "body": "Domain 5: Context Management 6",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d5-6"
+  },
+  {
+    "id": "d5-7",
+    "title": "How do you preserve information provenance in synthesis?",
+    "body": "Domain 5: Context Management 7",
+    "type": "flashcard",
+    "url": "flashcards.html?id=d5-7"
+  },
+  {
+    "id": "d1-q1",
+    "title": "A developer is building an agentic loop that calls Claude to perform multi-step research. After each API response, the l",
+    "body": "Agentic Loop Implementation Check the `stop_reason` field: \"tool_use\" means Claude wants to call a tool, \"end_turn\" means it has finished.",
+    "type": "question",
+    "url": "practice.html?q=d1-q1"
+  },
+  {
+    "id": "d1-q2",
+    "title": "A team has built an agentic loop where Claude performs data analysis using tools. When Claude calls a tool, the system e",
+    "body": "Agentic Loop Tool Results The tool result should be appended to the conversation history as a tool_result message so Claude can see it in context.",
+    "type": "question",
+    "url": "practice.html?q=d1-q2"
+  },
+  {
+    "id": "d1-q3",
+    "title": "An enterprise is designing a multi-agent system where a coordinator agent receives a customer request, then delegates su",
+    "body": "Hub-and-Spoke Orchestration Pattern In hub-and-spoke, all communication must flow through the coordinator; direct subagent communication bypasses the orchestration layer and breaks visibility and control.",
+    "type": "question",
+    "url": "practice.html?q=d1-q3"
+  },
+  {
+    "id": "d1-q4",
+    "title": "A multi-agent system uses a coordinator that delegates research tasks to three subagents. After deployment, the team not",
+    "body": "Multi-Agent Integration The coordinator is performing narrow decomposition poorly — it is the coordinator's responsibility to define clear subtasks and integrate results, not the subagents'.",
+    "type": "question",
+    "url": "practice.html?q=d1-q4"
+  },
+  {
+    "id": "d1-q5",
+    "title": "A developer is building a system using Claude Code where a main agent needs to spawn a subagent to handle a specific res",
+    "body": "Task Tool Configuration The `allowedTools` configuration does not include \"Task\" — the Task tool must be explicitly listed in `allowedTools` to be available.",
+    "type": "question",
+    "url": "practice.html?q=d1-q5"
+  },
+  {
+    "id": "d1-q6",
+    "title": "A coordinator agent spawns three subagents in parallel to research different aspects of a customer issue. The architect ",
+    "body": "Parallel Subagent Attribution Pass structured metadata to each subagent at spawn time and require structured metadata in the response, enabling the coordinator to attribute findings to specific subagents.",
+    "type": "question",
+    "url": "practice.html?q=d1-q6"
+  },
+  {
+    "id": "d1-q7",
+    "title": "A financial services company is building an agent that processes refund requests. The business rule is: refunds over $50",
+    "body": "Programmatic Enforcement vs Prompt-Based Rules Use a programmatic enforcement gate that checks the refund amount before allowing the refund tool to execute, blocking any refund over $500 without a manager approval token.",
+    "type": "question",
+    "url": "practice.html?q=d1-q7"
+  },
+  {
+    "id": "d1-q8",
+    "title": "An agent handles customer escalations and must hand off to a human agent when it cannot resolve an issue. The current im",
+    "body": "Structured Handoff to Human Agents A structured handoff containing the customer ID, conversation summary, identified root cause, any refund amount discussed, and recommended next action.",
+    "type": "question",
+    "url": "practice.html?q=d1-q8"
+  },
+  {
+    "id": "d1-q9",
+    "title": "A team is building a system where Claude Code interacts with a database via a tool that returns timestamps in various fo",
+    "body": "PostToolUse Hook for Data Transformation Yes, PostToolUse runs after tool execution, making it the correct interception point for normalising output data before it enters Claude's context.",
+    "type": "question",
+    "url": "practice.html?q=d1-q9"
+  },
+  {
+    "id": "d1-q10",
+    "title": "A compliance team wants to prevent an agent from ever calling a specific tool (`delete_customer_record`) that exists in ",
+    "body": "Tool Call Interception for Destructive Actions PostToolUse hooks run after the tool has already executed — the record would already be deleted, making blocking at this stage too late.",
+    "type": "question",
+    "url": "practice.html?q=d1-q10"
+  },
+  {
+    "id": "d1-q11",
+    "title": "An engineering team needs to build an agent that processes incoming support tickets. Each ticket follows the same patter",
+    "body": "Fixed Pipeline vs Dynamic Orchestration A fixed pipeline, because the workflow is predictable and does not vary — using dynamic orchestration adds unnecessary cost and latency.",
+    "type": "question",
+    "url": "practice.html?q=d1-q11"
+  },
+  {
+    "id": "d1-q12",
+    "title": "An agent is tasked with reviewing a list of 50 code files for security vulnerabilities. During testing, the team notices",
+    "body": "Attention Dilution in Multi-File Review The agent is experiencing attention dilution — processing too many items in a single pass causes quality degradation; the solution is a multi-pass approach with per-item analysis followed by an integration pass.",
+    "type": "question",
+    "url": "practice.html?q=d1-q12"
+  },
+  {
+    "id": "d1-q13",
+    "title": "A developer is working on a complex feature using Claude Code and has built up significant context over a long session. ",
+    "body": "Session Management for Alternative Exploration Use `fork_session` to create a branching copy of the current session, allowing independent exploration while the original session remains intact.",
+    "type": "question",
+    "url": "practice.html?q=d1-q13"
+  },
+  {
+    "id": "d1-q14",
+    "title": "A startup is building an AI-powered customer service system. The system needs to: (1) classify incoming requests, (2) lo",
+    "body": "Multi-Agent System Design Review The multi-agent decomposition is reasonable, but the $200 refund rule must be enforced programmatically (not via system prompt), and the coordinator must handle integration rather than expecting subagents to coordinate among themselves.",
+    "type": "question",
+    "url": "practice.html?q=d1-q14"
+  },
+  {
+    "id": "d1-q15",
+    "title": "A team is building a document processing pipeline with Claude Code. The pipeline has three phases: extraction, transform",
+    "body": "Multi-Pass Architecture for Rule Application Decompose transformation into a multi-pass architecture — a per-rule or batched-rule pass to avoid attention dilution — and enforce currency conversion rates with a programmatic gate that calls the exchange rate API deterministically.",
+    "type": "question",
+    "url": "practice.html?q=d1-q15"
+  },
+  {
+    "id": "d2-q1",
+    "title": "A team has deployed an agent with 12 tools, but the agent consistently fails to select the correct tool for customer add",
+    "body": "Tool Selection Accuracy Expand the tool description for `update_customer_address` to clearly specify its purpose, triggers, and when it should be preferred over `update_record`.",
+    "type": "question",
+    "url": "practice.html?q=d2-q1"
+  },
+  {
+    "id": "d2-q2",
+    "title": "An agent has a tool called `process` that handles three different operations: creating orders, updating orders, and canc",
+    "body": "Tool Splitting for Clarity Split `process` into three separate tools — `create_order`, `update_order`, and `cancel_order` — with clear, specific descriptions for each.",
+    "type": "question",
+    "url": "practice.html?q=d2-q2"
+  },
+  {
+    "id": "d2-q3",
+    "title": "An agent calls an external inventory API, and the API returns an HTTP 503 Service Unavailable error. The tool implementa",
+    "body": "Error Handling with isError Flag The tool failed to set the `isError` flag, causing Claude to interpret the failure message as a valid result; an HTTP 503 is a transient error and should be flagged with `isError` so Claude knows the operation failed and can retry.",
+    "type": "question",
+    "url": "practice.html?q=d2-q3"
+  },
+  {
+    "id": "d2-q4",
+    "title": "An agent attempts to transfer funds from a customer's account, but the account has been frozen due to a fraud investigat",
+    "body": "Business Rule Error Classification It is a business rule error — the account is legitimately frozen and retrying will never succeed; the agent should report the status to the user without retrying.",
+    "type": "question",
+    "url": "practice.html?q=d2-q4"
+  },
+  {
+    "id": "d2-q5",
+    "title": "An agent is deployed with 18 tools covering every possible operation in a customer service workflow. During testing, the",
+    "body": "Tool Set Size Optimization Having 18 tools degrades selection accuracy — the optimal range is 4-5 tools; the team should consolidate, remove, or scope tools to reduce the active set.",
+    "type": "question",
+    "url": "practice.html?q=d2-q5"
+  },
+  {
+    "id": "d2-q6",
+    "title": "An agent serves two roles: a \"reader\" role that only looks up information, and a \"writer\" role that can modify records. ",
+    "body": "Cross-Role Tool Access Scope tools cross-role where needed — both roles can access `get_record_with_edit_history`, while the reader role is restricted to read-only tools and the writer role gets the full set, replacing any generic tools with constrained versions.",
+    "type": "question",
+    "url": "practice.html?q=d2-q6"
+  },
+  {
+    "id": "d2-q7",
+    "title": "A team is setting up MCP servers for their Claude Code project. They need to configure a database server that requires a",
+    "body": "MCP Server Credential Configuration Store the credentials in each developer's `~/.claude.json` personal configuration so they are not shared, using `${VARIABLE}` syntax in `.mcp.json` to reference environment variables for credentials.",
+    "type": "question",
+    "url": "practice.html?q=d2-q7"
+  },
+  {
+    "id": "d2-q8",
+    "title": "A team is evaluating whether to build a custom MCP server for connecting Claude Code to their Jira instance, or to use a",
+    "body": "MCP Server Selection Strategy Use a community MCP server first since the requirements are standard; only build custom if the community server does not meet specific needs.",
+    "type": "question",
+    "url": "practice.html?q=d2-q8"
+  },
+  {
+    "id": "d2-q9",
+    "title": "A developer is using Claude Code to investigate a bug in a large codebase. They need to find all files that contain a sp",
+    "body": "Investigation Workflow Tool Selection Use Grep to search file contents for the error message string, then Read the relevant files, then Grep within those files for the function definition — an incremental understanding approach.",
+    "type": "question",
+    "url": "practice.html?q=d2-q9"
+  },
+  {
+    "id": "d2-q10",
+    "title": "A developer needs to make a small change to a configuration file — replacing a single value on one line. They are consid",
+    "body": "Targeted File Modifications Use Edit first for targeted changes; fall back to Read followed by Write only when Edit cannot express the needed change.",
+    "type": "question",
+    "url": "practice.html?q=d2-q10"
+  },
+  {
+    "id": "d3-q1",
+    "title": "A developer working on a team project wants to add Claude Code instructions that should apply to everyone who works on t",
+    "body": "CLAUDE.md Configuration Levels Put team instructions in the project-level CLAUDE.md (shared via git) and personal preferences in the user-level CLAUDE.md (not shared, local to the developer).",
+    "type": "question",
+    "url": "practice.html?q=d3-q1"
+  },
+  {
+    "id": "d3-q2",
+    "title": "A developer runs the `/memory` command in Claude Code and sees the contents of their CLAUDE.md files. They assume this i",
+    "body": "Understanding the /memory Command `/memory` is a diagnostic-only command that displays the current CLAUDE.md contents; it is not an editing interface.",
+    "type": "question",
+    "url": "practice.html?q=d3-q2"
+  },
+  {
+    "id": "d3-q3",
+    "title": "A team wants to create a reusable command that performs a specific code review workflow. The command should be available",
+    "body": "Project-Level Commands vs Personal Commands Commands in `~/.claude/commands/` are personal commands local to that developer; project-level commands shared with the team must be placed in `.claude/commands/` within the project directory.",
+    "type": "question",
+    "url": "practice.html?q=d3-q3"
+  },
+  {
+    "id": "d3-q4",
+    "title": "A team is building a complex deployment skill that requires its own context, specific tools, and should run in an isolat",
+    "body": "Skill Configuration with SKILL.md Create a SKILL.md file specifying `context: fork` for session isolation, `allowed-tools` to restrict available tools, and `argument-hint` to describe the expected environment parameter.",
+    "type": "question",
+    "url": "practice.html?q=d3-q4"
+  },
+  {
+    "id": "d3-q5",
+    "title": "A team has coding standards that should apply whenever a developer edits a Python file anywhere in the project — whether",
+    "body": "Cross-Directory Rule Application Use `.claude/rules/` with YAML frontmatter specifying glob patterns like `**/*.py` — the rules auto-load when editing any matching Python file, regardless of directory.",
+    "type": "question",
+    "url": "practice.html?q=d3-q5"
+  },
+  {
+    "id": "d3-q6",
+    "title": "A developer has a `.claude/rules/` file with the following YAML frontmatter that should apply to all TypeScript test fil",
+    "body": "Rules File Configuration Verification The rules file with YAML paths and glob patterns should auto-load when editing matching files — the developer should verify the file is in the correct `.claude/rules/` directory and the glob patterns actually match the file being edited.",
+    "type": "question",
+    "url": "practice.html?q=d3-q6"
+  },
+  {
+    "id": "d3-q7",
+    "title": "A senior developer needs to redesign the authentication module of their application. The change involves modifying inter",
+    "body": "Plan Mode for Complex Architectural Changes Use plan mode first to have Claude analyse the codebase, propose an architecture, and identify affected files before any implementation begins — complex architectural changes benefit from planning before execution.",
+    "type": "question",
+    "url": "practice.html?q=d3-q7"
+  },
+  {
+    "id": "d3-q8",
+    "title": "A developer has two tasks: (1) rename a variable across a well-understood, small utility file, and (2) investigate why a",
+    "body": "Workflow Selection Based on Task Characteristics Use direct mode for the variable rename (well-understood, straightforward) and use the explore subagent for the WebSocket investigation (open-ended, requires investigation before action).",
+    "type": "question",
+    "url": "practice.html?q=d3-q8"
+  },
+  {
+    "id": "d3-q9",
+    "title": "A developer is working with Claude Code to implement a REST API. They have written a detailed specification but notice t",
+    "body": "Concrete Examples for Consistency Provide concrete examples as the first line of defence: \"All endpoint paths must use kebab-case (e.g., `/user-profiles`, `/order-items`). All JSON fields must use camelCase (e.g., `firstName`, `orderDate`).\"",
+    "type": "question",
+    "url": "practice.html?q=d3-q9"
+  },
+  {
+    "id": "d3-q10",
+    "title": "A developer needs Claude Code to build a data validation library. They are unsure of the exact API design. Instead of sp",
+    "body": "Test-Driven Iteration for Design Discovery Use test-driven iteration — write a few initial tests capturing core behaviour, have Claude implement them, then write more tests based on what is learned, iterating toward the final design.",
+    "type": "question",
+    "url": "practice.html?q=d3-q10"
+  },
+  {
+    "id": "d3-q11",
+    "title": "A team wants to integrate Claude Code into their CI/CD pipeline to automatically review pull requests before merging. Th",
+    "body": "Non-Interactive CI/CD Pipeline Use the `-p` flag to run Claude Code in non-interactive (pipe) mode.",
+    "type": "question",
+    "url": "practice.html?q=d3-q11"
+  },
+  {
+    "id": "d3-q12",
+    "title": "A team has Claude Code running in their CI pipeline for automated code review. They want the output in a structured form",
+    "body": "Structured CI Output and Review Use `--output-format json` combined with `--json-schema` to get structured output conforming to the required schema, and use a separate session for review because the same session is less effective at self-review.",
+    "type": "question",
+    "url": "practice.html?q=d3-q12"
+  },
+  {
+    "id": "d4-q1",
+    "title": "A compliance team deploys an AI-powered document classifier that flags customer communications across five risk categori",
+    "body": "False Positive Rate Management Temporarily disable the \"potential threat\" category while improving its prompt criteria, and keep the other four categories active.",
+    "type": "question",
+    "url": "practice.html?q=d4-q1"
+  },
+  {
+    "id": "d4-q2",
+    "title": "An engineering lead is building a prompt for an AI code review tool that should flag security vulnerabilities by severit",
+    "body": "Severity Calibration Consistency Include concrete code examples for each severity level showing why a specific vulnerability maps to that rating.",
+    "type": "question",
+    "url": "practice.html?q=d4-q2"
+  },
+  {
+    "id": "d4-q3",
+    "title": "A data extraction pipeline processes invoices from hundreds of vendors, each with different layouts. The model correctly",
+    "body": "Structured Output for Data Extraction Use tool_use with a JSON schema that includes nullable fields for optional data like purchase order numbers.",
+    "type": "question",
+    "url": "practice.html?q=d4-q3"
+  },
+  {
+    "id": "d4-q4",
+    "title": "A legal tech company uses Claude to classify contract clauses. The model sometimes selects a specific clause type when t",
+    "body": "Handling Ambiguous Cases in Classification Use an enum that includes \"unclear\" and an \"other\" option paired with a detail field for the model to explain its reasoning.",
+    "type": "question",
+    "url": "practice.html?q=d4-q4"
+  },
+  {
+    "id": "d4-q5",
+    "title": "A medical records extraction system processes clinical notes with varied document structures. The model occasionally ret",
+    "body": "Few-Shot Examples for Consistency Provide 2-4 few-shot examples with reasoning that explain why specific data was extracted and why one diagnosis was classified as primary over alternatives.",
+    "type": "question",
+    "url": "practice.html?q=d4-q5"
+  },
+  {
+    "id": "d4-q6",
+    "title": "A financial document processor extracts line items and totals from expense reports. During testing, the model occasional",
+    "body": "Self-Correction Fields for Validation Include self-correction fields in the schema: a calculated_total alongside the stated_total, with a conflict_detected boolean.",
+    "type": "question",
+    "url": "practice.html?q=d4-q6"
+  },
+  {
+    "id": "d4-q7",
+    "title": "An AI extraction pipeline fails on a batch of invoices. The error log shows the model returned a date in \"MM/DD/YYYY\" fo",
+    "body": "Retry Strategy with Error Feedback Retry by sending the original document, the failed extraction, and the specific format mismatch error so the model can correct it.",
+    "type": "question",
+    "url": "practice.html?q=d4-q7"
+  },
+  {
+    "id": "d4-q8",
+    "title": "A company needs to process 50,000 customer support tickets to generate classification tags and sentiment scores. The res",
+    "body": "Message Batches API for Latency-Tolerant Workloads Use the Message Batches API, which offers 50% cost savings with results delivered within up to 24 hours and no latency SLA.",
+    "type": "question",
+    "url": "practice.html?q=d4-q8"
+  },
+  {
+    "id": "d4-q9",
+    "title": "A DevOps team uses Claude to perform automated pre-merge security checks on pull requests. Developers expect feedback wi",
+    "body": "Batches API Inappropriateness for Real-Time Workflows The Batches API has no latency SLA and results can take up to 24 hours, making it unsuitable for blocking workflows like pre-merge checks that require near-real-time responses.",
+    "type": "question",
+    "url": "practice.html?q=d4-q9"
+  },
+  {
+    "id": "d4-q10",
+    "title": "A quality assurance team asks Claude to review its own AI-generated code analysis from earlier in the same conversation.",
+    "body": "Multi-Instance Review for Confirmation Bias The same session retains reasoning context, so the model tends to confirm its prior conclusions; an independent instance without prior context catches more errors.",
+    "type": "question",
+    "url": "practice.html?q=d4-q10"
+  },
+  {
+    "id": "d4-q11",
+    "title": "A research team processes a large codebase through Claude, performing a security audit. Individual file analyses are tho",
+    "body": "Multi-Pass Strategy for Cross-File Analysis Use a per-file local analysis pass followed by a cross-file integration pass that synthesizes findings across file boundaries.",
+    "type": "question",
+    "url": "practice.html?q=d4-q11"
+  },
+  {
+    "id": "d4-q12",
+    "title": "A Batches API job containing 5,000 requests completes, but 200 requests failed due to transient errors. The team needs t",
+    "body": "Batches API Partial Failure Handling Identify the 200 failed requests by their custom_id and resubmit only those failed requests in a new batch.",
+    "type": "question",
+    "url": "practice.html?q=d4-q12"
+  },
+  {
+    "id": "d5-q1",
+    "title": "A customer service AI agent handles multi-turn insurance claims conversations. After 15+ exchanges, the agent begins ref",
+    "body": "Progressive Summarisation Trap Add a persistent case facts block containing structured key values (dates, amounts, policy numbers) that is included in every prompt and never summarised.",
+    "type": "question",
+    "url": "practice.html?q=d5-q1"
+  },
+  {
+    "id": "d5-q2",
+    "title": "A compliance review agent receives a 50-page regulatory document and must identify all non-compliant clauses. Testing re",
+    "body": "Lost-in-the-Middle Effect Structurally reorder the input so that the most critical sections appear at the beginning and end of the context.",
+    "type": "question",
+    "url": "practice.html?q=d5-q2"
+  },
+  {
+    "id": "d5-q3",
+    "title": "A multi-agent financial research system has three specialist agents: a market-data agent, a filings agent, and a news ag",
+    "body": "Silent Suppression Anti-Pattern Silent suppression — returning an empty result as success is the worst anti-pattern because it prevents all downstream recovery by making the failure indistinguishable from a valid empty result.",
+    "type": "question",
+    "url": "practice.html?q=d5-q3"
+  },
+  {
+    "id": "d5-q4",
+    "title": "A large-scale code migration agent is tasked with converting a legacy Java monolith to microservices. After analysing 20",
+    "body": "Context Degradation Mitigation This is context degradation — the model is losing grip on specific findings and falling back to generic patterns. The primary mitigation is using scratchpad files to write key findings to a file and read them back before the next phase.",
+    "type": "question",
+    "url": "practice.html?q=d5-q4"
+  },
+  {
+    "id": "d5-q5",
+    "title": "A document processing system extracts data from invoices and achieves 97% overall accuracy across its validation set. Ma",
+    "body": "Aggregate Metrics Trap The aggregate metrics trap — the 97% overall accuracy hides a 40% error rate on a specific document type. The review strategy should use stratified random sampling that includes high-confidence items, since those represent the blind spot.",
+    "type": "question",
+    "url": "practice.html?q=d5-q5"
+  },
+  {
+    "id": "d5-q6",
+    "title": "An AI research assistant synthesises information from three sources about a company's quarterly revenue. Source A (compa",
+    "body": "Source Attribution with Conflicting Information The system should annotate all three values with full attribution (source, date, document name) and present them together rather than selecting one or averaging.",
+    "type": "question",
+    "url": "practice.html?q=d5-q6"
+  },
+  {
+    "id": "d5-q7",
+    "title": "A customer contacts a support AI agent about a billing discrepancy. After three exchanges, the customer types in all cap",
+    "body": "Sentiment-Based Escalation Reliability Acknowledge the customer's frustration and attempt to resolve the issue, because frustration alone is not a reliable escalation trigger — a frustrated-but-resolvable situation should be acknowledged and resolved, reserving escalation for when the customer explicitly requests a human.",
+    "type": "question",
+    "url": "practice.html?q=d5-q7"
+  },
+  {
+    "id": "d5-q8",
+    "title": "A customer identity verification agent receives a request from \"John Smith\" with a date of birth that matches two custom",
+    "body": "Ambiguous Customer Identity Resolution The agent should never use heuristic selection for ambiguous customer matching. It must ask the customer for additional identifiers to disambiguate.",
+    "type": "question",
+    "url": "practice.html?q=d5-q8"
+  },
+  {
+    "id": "d5-q9",
+    "title": "A multi-agent legal research system has an orchestrator, a case-law agent, a statute agent, and a synthesis agent. The c",
+    "body": "Structured Error Context with Partial Results Structured error context including: the failure type (database unavailability), the attempted query, the partial results from successful sources, and alternative approaches — plus coverage annotations noting which findings are well-supported and where gaps exist.",
+    "type": "question",
+    "url": "practice.html?q=d5-q9"
+  },
+  {
+    "id": "exam-questions-1-q1",
+    "title": "Your agent handles single-concern requests with 94% accuracy (e.g., \"I need a refund for order #1234\"). However, when cu",
+    "body": "Customer Support Resolution Agent Add few-shot examples to your prompt demonstrating the correct reasoning and tool sequence for multi-concern requests.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q1"
+  },
+  {
+    "id": "exam-questions-1-q2",
+    "title": "Production logs show the agent sometimes selects `get_customer` when `lookup_order` would be more appropriate, particula",
+    "body": "Customer Support Resolution Agent Add 4-6 examples targeting ambiguous scenarios, each showing reasoning for why one tool was chosen over plausible alternatives.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q2"
+  },
+  {
+    "id": "exam-questions-1-q3",
+    "title": "Your agent achieves 55% first-contact resolution, well below the 80% target. Logs show it escalates straightforward case",
+    "body": "Customer Support Resolution Agent Add explicit escalation criteria to your system prompt with few-shot examples demonstrating when to escalate versus resolve autonomously.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q3"
+  },
+  {
+    "id": "exam-questions-1-q4",
+    "title": "Your `get_customer` tool returns all matches when searching by name. Claude currently picks the customer with the most r",
+    "body": "Customer Support Resolution Agent Instruct Claude to ask for an additional identifier (email, phone, or order number) when `get_customer` returns multiple matches.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q4"
+  },
+  {
+    "id": "exam-questions-1-q5",
+    "title": "Your support agent uses progressive summarization—when context reaches 70% capacity, older turns are summarized while re",
+    "body": "Customer Support Resolution Agent Extract transactional facts (amounts, dates, order numbers) into a persistent \"case facts\" block included in each prompt, outside the summarized history.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q5"
+  },
+  {
+    "id": "exam-questions-1-q6",
+    "title": "You're implementing the agentic loop for your support agent. After each API call to Claude, you need to determine whethe",
+    "body": "Customer Support Resolution Agent Check the `stop_reason` field in Claude's response.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q6"
+  },
+  {
+    "id": "exam-questions-1-q7",
+    "title": "Production metrics show that when your agent resolves complex cases involving billing disputes or multi-order returns, c",
+    "body": "Customer Support Resolution Agent Add a self-critique step where the agent evaluates its draft response for completeness.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q7"
+  },
+  {
+    "id": "exam-questions-1-q8",
+    "title": "In testing, you notice the agent frequently calls `get_customer` when users ask about order status, even though `lookup_",
+    "body": "Customer Support Resolution Agent Review tool descriptions to ensure they clearly distinguish each tool's purpose.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q8"
+  },
+  {
+    "id": "exam-questions-1-q9",
+    "title": "Production metrics show your agent averages 4+ API round-trips per resolution. Analysis reveals Claude frequently reques",
+    "body": "Customer Support Resolution Agent Prompt Claude to batch tool requests per turn, and return all tool results together before the next API call.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q9"
+  },
+  {
+    "id": "exam-questions-1-q10",
+    "title": "Production logs reveal that the agent misinterprets data from your MCP tools: Unix timestamps from `get_customer`, ISO 8",
+    "body": "Customer Support Resolution Agent Use a PostToolUse hook to intercept tool results and apply formatting transformations before agent processing.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q10"
+  },
+  {
+    "id": "exam-questions-1-q11",
+    "title": "Production logs reveal a consistent pattern: when customers include \"account\" in messages (e.g., \"I want to check my acc",
+    "body": "Customer Support Resolution Agent The system prompt contains keyword-sensitive instructions that steer behavior based on terms like \"account.\"",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q11"
+  },
+  {
+    "id": "exam-questions-1-q12",
+    "title": "After calling `get_customer` and `lookup_order`, the agent has retrieved all available system data but faces uncertainty",
+    "body": "Customer Support Resolution Agent The customer requests a price match against a competitor where policies are silent on competitor pricing.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q12"
+  },
+  {
+    "id": "exam-questions-1-q13",
+    "title": "Production data shows that in 12% of cases, your agent skips `get_customer` entirely and calls `lookup_order` using only",
+    "body": "Customer Support Resolution Agent Add a programmatic prerequisite that blocks `lookup_order` and `process_refund` calls until `get_customer` has returned a verified customer ID.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q13"
+  },
+  {
+    "id": "exam-questions-1-q14",
+    "title": "Production logs show that for simple requests like \"refund order #1234\", your agent succeeds in 3-4 tool calls with 91% ",
+    "body": "Customer Support Resolution Agent Decompose the request into distinct concerns, then investigate each in parallel using shared customer context before synthesizing a resolution.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q14"
+  },
+  {
+    "id": "exam-questions-1-q15",
+    "title": "A pull request modifies 14 files across the stock tracking module. Your single-pass review analyzing all files together ",
+    "body": "Claude Code for Continuous Integration Split into focused passes: analyze each file individually for local issues, then run a separate integration-focused pass examining cross-file data flow.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q15"
+  },
+  {
+    "id": "exam-questions-1-q16",
+    "title": "Your automated code review system shows inconsistent severity ratings—similar issues like null pointer risks receive \"cr",
+    "body": "Claude Code for Continuous Integration Include explicit severity criteria in your prompt with concrete code examples for each severity level.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q16"
+  },
+  {
+    "id": "exam-questions-1-q17",
+    "title": "Your CI/CD system performs three types of Claude-powered analysis:\n1. Quick style checks on each PR that block merging u",
+    "body": "Claude Code for Continuous Integration Use synchronous calls for PR style checks; use the Message Batches API for weekly security audits and nightly test generation.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q17"
+  },
+  {
+    "id": "exam-questions-1-q18",
+    "title": "After an initial automated review generates 12 findings, a developer pushes new commits to address the issues. When the ",
+    "body": "Claude Code for Continuous Integration Include prior review findings in context, instructing Claude to only report new or still-unaddressed issues.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q18"
+  },
+  {
+    "id": "exam-questions-1-q19",
+    "title": "Your automated code review averages 15 findings per pull request, with developers reporting a 40% false positive rate. T",
+    "body": "Claude Code for Continuous Integration Require Claude to include its reasoning and confidence assessment inline with each finding.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q19"
+  },
+  {
+    "id": "exam-questions-1-q20",
+    "title": "Your CI pipeline includes two Claude-powered code review modes: a pre-merge-commit hook that blocks PR merging until com",
+    "body": "Claude Code for Continuous Integration Deep analysis only.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q20"
+  },
+  {
+    "id": "exam-questions-1-q21",
+    "title": "Your automated review analyzes comments and docstrings. The current prompt instructs Claude to \"check that comments are ",
+    "body": "Claude Code for Continuous Integration Specify explicit criteria: flag comments only when their claimed behavior contradicts actual code behavior.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q21"
+  },
+  {
+    "id": "exam-questions-1-q22",
+    "title": "Your automated review generates test case suggestions for each PR. When reviewing a PR that adds course completion track",
+    "body": "Claude Code for Continuous Integration Include the existing test file in the context so Claude can identify what scenarios are already covered.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q22"
+  },
+  {
+    "id": "exam-questions-1-q23",
+    "title": "Your automated reviews identify valid issues but developers report the feedback isn't actionable. Findings say things li",
+    "body": "Claude Code for Continuous Integration Add 3-4 few-shot examples showing the exact format you want: issue identified, code location, specific fix suggestion.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q23"
+  },
+  {
+    "id": "exam-questions-1-q24",
+    "title": "Analysis of your automated code review shows significant variation in false positive rates across finding categories:\n\n|",
+    "body": "Claude Code for Continuous Integration Temporarily disable high false positive categories (style, naming, documentation) and run only high-precision categories while improving prompts.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q24"
+  },
+  {
+    "id": "exam-questions-1-q25",
+    "title": "Your pipeline script runs `claude \"Analyze this pull request for security issues\"` but the job hangs indefinitely. Logs ",
+    "body": "Claude Code for Continuous Integration Add the `-p` flag: `claude -p \"Analyze this pull request for security issues\"`",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q25"
+  },
+  {
+    "id": "exam-questions-1-q26",
+    "title": "Your team wants to reduce API costs for automated analysis. Currently, real-time Claude calls power two workflows: (1) a",
+    "body": "Claude Code for Continuous Integration Use batch processing for the technical debt reports only; keep real-time calls for pre-merge checks.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q26"
+  },
+  {
+    "id": "exam-questions-1-q27",
+    "title": "Your CI pipeline runs the Claude Code CLI (with `--print` mode) using CLAUDE.md to provide project context for code revi",
+    "body": "Claude Code for Continuous Integration Use CLI flags `--output-format json` and `--json-schema` to enforce structured findings, then parse output to post inline comments via the GitHub API.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q27"
+  },
+  {
+    "id": "exam-questions-1-q28",
+    "title": "Your team uses Claude Code to generate code suggestions, but you notice a pattern: subtle issues—performance optimizatio",
+    "body": "Claude Code for Continuous Integration Have a second, independent Claude Code instance review the changes without seeing the generator's reasoning.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q28"
+  },
+  {
+    "id": "exam-questions-1-q29",
+    "title": "The code review component works iteratively: Claude analyzes a changed file, then may request related files (imports, ba",
+    "body": "Claude Code for Continuous Integration The asynchronous model prevents executing tools mid-request and returning results for Claude to continue analysis.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q29"
+  },
+  {
+    "id": "exam-questions-1-q30",
+    "title": "You've created a `/commit` skill in `.claude/skills/commit/SKILL.md` that your team uses. One developer wants to customi",
+    "body": "Code Generation with Claude Code Create a personal version in `~/.claude/skills/` with a different name like `/my-commit`.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q30"
+  },
+  {
+    "id": "exam-questions-1-q31",
+    "title": "You've found that including 2-3 full exemplar endpoint implementations as context significantly improves consistency whe",
+    "body": "Code Generation with Claude Code Create a skill that references the exemplar endpoints and includes pattern-following instructions, invoked on-demand via slash command.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q31"
+  },
+  {
+    "id": "exam-questions-1-q32",
+    "title": "Your team has been using Claude Code for several months. Recently, three developers report that Claude correctly follows",
+    "body": "Code Generation with Claude Code The guideline exists in the original developers' `~/.claude/CLAUDE.md` files (user-level) instead of the project's `.claude/CLAUDE.md`.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q32"
+  },
+  {
+    "id": "exam-questions-1-q33",
+    "title": "Your CLAUDE.md has grown to over 400 lines containing coding standards, testing conventions, a detailed PR review checkl",
+    "body": "Code Generation with Claude Code Keep universal standards in CLAUDE.md and create Skills for task-specific workflows (PR reviews, deployments, migrations) with trigger keywords.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q33"
+  },
+  {
+    "id": "exam-questions-1-q34",
+    "title": "You're adding error handling wrappers to external API calls across a 120-file codebase. The task has three phases: (1) d",
+    "body": "Code Generation with Claude Code Use the Explore subagent for Phase 1 to isolate verbose output and return a summary, then continue Phases 2-3 in the main conversation.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q34"
+  },
+  {
+    "id": "exam-questions-1-q35",
+    "title": "You're creating a custom `/explore-alternatives` skill that your team uses to brainstorm and evaluate different implemen",
+    "body": "Code Generation with Claude Code Add `context: fork` to the skill's frontmatter.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q35"
+  },
+  {
+    "id": "exam-questions-1-q36",
+    "title": "You've been assigned to restructure the team's monolithic application into microservices. This will involve changes acro",
+    "body": "Code Generation with Claude Code Enter plan mode to explore the codebase, understand dependencies, and design an implementation approach before making changes.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q36"
+  },
+  {
+    "id": "exam-questions-1-q37",
+    "title": "Your team's CLAUDE.md file has grown to over 500 lines, mixing TypeScript conventions, testing guidelines, API patterns,",
+    "body": "Code Generation with Claude Code Create separate markdown files in `.claude/rules/`, each covering one topic.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q37"
+  },
+  {
+    "id": "exam-questions-1-q38",
+    "title": "You want to create a custom `/review` slash command that runs your team's standard code review checklist. This command s",
+    "body": "Code Generation with Claude Code In the `.claude/commands/` directory in the project repository.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q38"
+  },
+  {
+    "id": "exam-questions-1-q39",
+    "title": "You've asked Claude Code to implement a function that transforms API responses into a normalized internal format. After ",
+    "body": "Code Generation with Claude Code Provide 2-3 concrete input-output examples showing the expected transformation for representative API responses.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q39"
+  },
+  {
+    "id": "exam-questions-1-q40",
+    "title": "Your team created an `/analyze-codebase` skill that performs comprehensive code analysis—dependency scanning, test cover",
+    "body": "Code Generation with Claude Code Add `context: fork` to the skill's frontmatter to run the analysis in an isolated sub-agent context.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q40"
+  },
+  {
+    "id": "exam-questions-1-q41",
+    "title": "You need to add Slack as a new notification channel. The existing codebase has clear, consistent patterns for email, SMS",
+    "body": "Code Generation with Claude Code Enter plan mode to explore the integration options and their architectural implications, then present a recommendation before implementing.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q41"
+  },
+  {
+    "id": "exam-questions-1-q42",
+    "title": "Your codebase has distinct areas with different coding conventions:\n- React components use functional style with hooks\n-",
+    "body": "Code Generation with Claude Code Create rule files in `.claude/rules/` with YAML frontmatter specifying glob patterns to conditionally apply conventions based on file paths.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q42"
+  },
+  {
+    "id": "exam-questions-1-q43",
+    "title": "Your coordinator agent delegates research tasks to three subagents: web search, document analysis, and synthesis. After ",
+    "body": "Multi-Agent Research System The coordinator agent's task decomposition is too narrow, resulting in subagent assignments that don't cover all relevant domains of the topic.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q43"
+  },
+  {
+    "id": "exam-questions-1-q44",
+    "title": "The web search subagent times out while researching a complex topic spanning multiple countries. You need to design how ",
+    "body": "Multi-Agent Research System Return structured error context to the coordinator including the failure type, the attempted query, any partial results, and potential alternative approaches.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q44"
+  },
+  {
+    "id": "exam-questions-1-q45",
+    "title": "During testing, you observe that the synthesis agent frequently needs to verify specific claims while combining findings",
+    "body": "Multi-Agent Research System Give the synthesis agent a scoped `verify_fact` tool for simple lookups, while complex verifications continue delegating through the coordinator.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q45"
+  },
+  {
+    "id": "exam-questions-1-q46",
+    "title": "Your synthesis agent produces reports that attribute claims to \"various industry sources\" or \"research indicates\" withou",
+    "body": "Multi-Agent Research System Require subagents to output structured claim-source mappings that downstream agents preserve through synthesis.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q46"
+  },
+  {
+    "id": "exam-questions-1-q47",
+    "title": "Your coordinator needs to spawn three subagents simultaneously at the start of research: one for web search, one for doc",
+    "body": "Multi-Agent Research System Emit multiple Task tool calls in a single coordinator response rather than across separate turns.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q47"
+  },
+  {
+    "id": "exam-questions-1-q48",
+    "title": "Your research system receives findings from two credible sources with conflicting statistics:\n- Source A (IEA, 2024): \"R",
+    "body": "Multi-Agent Research System It arbitrarily averages two different metrics from different sources without acknowledging the methodological differences.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q48"
+  },
+  {
+    "id": "exam-questions-1-q49",
+    "title": "Your web search subagent and document analysis subagent both return findings about market growth. When the synthesis age",
+    "body": "Multi-Agent Research System The synthesis agent's system prompt contains keyword-sensitive instructions that inadvertently favor web sources.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q49"
+  },
+  {
+    "id": "exam-questions-1-q50",
+    "title": "After implementing your multi-agent system, you notice the coordinator is routing web search tasks to the synthesis agen",
+    "body": "Multi-Agent Research System The agent definitions lack clear descriptions distinguishing their roles and responsibilities.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q50"
+  },
+  {
+    "id": "exam-questions-1-q51",
+    "title": "Your coordinator needs to pass the full context of a research query to each subagent, including the original question, c",
+    "body": "Multi-Agent Research System Include complete findings from prior agents directly in the subagent's prompt parameter when invoking the Task tool.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q51"
+  },
+  {
+    "id": "exam-questions-1-q52",
+    "title": "Your research system encounters a document that is too large for the document analysis subagent's context window. The su",
+    "body": "Multi-Agent Research System Return a structured error response indicating partial success, including processed sections and a specific recommendation to retry with chunked processing.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q52"
+  },
+  {
+    "id": "exam-questions-1-q53",
+    "title": "The final synthesis report from your multi-agent system contains excellent findings but fails to distinguish between cla",
+    "body": "Multi-Agent Research System Organize findings into explicit sections: well-supported (3+ sources), contested (conflicting sources), and coverage gaps (unavailable sources).",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q53"
+  },
+  {
+    "id": "exam-questions-1-q54",
+    "title": "Your research system needs to process findings from a web search agent and a document analysis agent. Both agents are cu",
+    "body": "Multi-Agent Research System Rename the tools to be purpose-specific with descriptions specific to each data type.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q54"
+  },
+  {
+    "id": "exam-questions-1-q55",
+    "title": "Your multi-agent system produces research reports, but you discover that the same source is cited multiple times with di",
+    "body": "Multi-Agent Research System Require subagents to use canonical source identifiers (standardized URLs or DOIs) and include these in structured output.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q55"
+  },
+  {
+    "id": "exam-questions-1-q56",
+    "title": "The coordinator agent's allowedTools configuration currently includes 18 different tools spanning web search, document p",
+    "body": "Multi-Agent Research System The coordinator is likely to experience tool selection degradation due to decision complexity.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q56"
+  },
+  {
+    "id": "exam-questions-1-q57",
+    "title": "Your research system receives two findings on AI investment trends:\n- Finding A: \"AI investment reached $50B in 2023\" (s",
+    "body": "Multi-Agent Research System The synthesis failed to account for temporal differences—the findings describe different years, not contradictory trends.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q57"
+  },
+  {
+    "id": "exam-questions-1-q58",
+    "title": "You need to find all locations in your codebase where a specific error message \"USER_NOT_FOUND\" is handled. The codebase",
+    "body": "Developer Productivity with Claude Use `Grep` to search file contents for \"USER_NOT_FOUND\" directly.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q58"
+  },
+  {
+    "id": "exam-questions-1-q59",
+    "title": "You need to locate all test files in your React codebase, which follows the convention of naming test files with `.test.",
+    "body": "Developer Productivity with Claude Use `Glob` with the pattern `**/*.test.tsx`.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q59"
+  },
+  {
+    "id": "exam-questions-1-q60",
+    "title": "You're modifying a configuration file and need to update a specific key's value. The key appears multiple times in the f",
+    "body": "Developer Productivity with Claude Use `Edit` with unique anchor text that includes both the comment and the key to target the specific occurrence.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q60"
+  },
+  {
+    "id": "exam-questions-1-q61",
+    "title": "You attempt to use `Edit` to modify a function in a large file, but the operation fails with an error indicating the old",
+    "body": "Developer Productivity with Claude Use `Read` to load the full file contents, then `Write` to replace the entire file with the modified content.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q61"
+  },
+  {
+    "id": "exam-questions-1-q62",
+    "title": "You're exploring an unfamiliar codebase to understand how the authentication flow works. You know the entry point is lik",
+    "body": "Developer Productivity with Claude Use `Grep` to find where `authenticateUser` is defined, then `Read` that file, then `Grep` for callers.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q62"
+  },
+  {
+    "id": "exam-questions-1-q63",
+    "title": "Your team has set up an MCP server for Jira integration that everyone should use. You also have a personal experimental ",
+    "body": "Developer Productivity with Claude Configure the shared Jira server in `.mcp.json` (project-scoped) and your personal server in `~/.claude.json` (user-scoped).",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q63"
+  },
+  {
+    "id": "exam-questions-1-q64",
+    "title": "Your MCP server for database access returns timestamps in Unix format (seconds since epoch), while your API expects ISO ",
+    "body": "Developer Productivity with Claude Implement a PostToolUse hook that normalizes timestamps to ISO 8601 format before the agent processes them.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q64"
+  },
+  {
+    "id": "exam-questions-1-q65",
+    "title": "You need to understand how a specific utility function `formatDate` is used across your codebase. It might be imported d",
+    "body": "Developer Productivity with Claude Use `Grep` to find the function definition, identify exported names, then search for each name across the codebase.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q65"
+  },
+  {
+    "id": "exam-questions-1-q66",
+    "title": "Your team has configured an MCP server that provides database schema information as a resource. However, Claude consiste",
+    "body": "Developer Productivity with Claude Enhance the MCP tool descriptions to explain capabilities and outputs in detail, making them more attractive than built-in tools.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q66"
+  },
+  {
+    "id": "exam-questions-1-q67",
+    "title": "You need to add comprehensive error handling to a function that makes multiple external API calls. The existing code fol",
+    "body": "Developer Productivity with Claude Ask Claude to analyze the existing error handling patterns in similar functions, then apply those patterns to the target function.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q67"
+  },
+  {
+    "id": "exam-questions-1-q68",
+    "title": "You're working with a legacy codebase and need to understand the data flow between several related modules. The codebase",
+    "body": "Developer Productivity with Claude Use `Grep` to find data structure definitions, then trace their usage through imports and function calls.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q68"
+  },
+  {
+    "id": "exam-questions-1-q69",
+    "title": "Your team has an MCP server configured for internal API documentation. You want to ensure all developers can access it w",
+    "body": "Developer Productivity with Claude Configure the server in `.mcp.json` with environment variable expansion like `${API_TOKEN}` for the credential.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q69"
+  },
+  {
+    "id": "exam-questions-1-q70",
+    "title": "You need to make the same modification to 15 files across your codebase—adding a specific import statement and a configu",
+    "body": "Developer Productivity with Claude Use `Grep` to find the files, then use `Edit` on each file with unique anchor text to make the modifications.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q70"
+  },
+  {
+    "id": "exam-questions-1-q71",
+    "title": "You're investigating a bug where user sessions occasionally expire prematurely. You suspect the issue is related to sess",
+    "body": "Developer Productivity with Claude Use `Grep` to search for \"timeout\", \"session\", \"expir\" patterns, then `Read` relevant configuration files.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q71"
+  },
+  {
+    "id": "exam-questions-1-q72",
+    "title": "You have configured an MCP server that exposes a catalog of available API endpoints as a resource. However, Claude still",
+    "body": "Developer Productivity with Claude Expose the endpoint catalog as an MCP resource so Claude can see available data without exploratory tool calls.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q72"
+  },
+  {
+    "id": "exam-questions-1-q73",
+    "title": "You're designing a data extraction pipeline for invoice processing. Invoices vary in format—some have line items in tabl",
+    "body": "Structured Data Extraction Design schema fields as optional (nullable) when source documents may not contain the information.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q73"
+  },
+  {
+    "id": "exam-questions-1-q74",
+    "title": "Your extraction pipeline processes 50,000 invoices monthly. Current real-time API calls cost $2,500/month. You're evalua",
+    "body": "Structured Data Extraction The workflow requires same-day processing for financial reporting deadlines.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q74"
+  },
+  {
+    "id": "exam-questions-1-q75",
+    "title": "You're extracting data from various contract documents. Some contracts specify payment terms as \"Net 30,\" others as \"Pay",
+    "body": "Structured Data Extraction Add few-shot examples demonstrating extraction from documents with varied formats.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q75"
+  },
+  {
+    "id": "exam-questions-1-q76",
+    "title": "Your extraction pipeline sometimes returns JSON with syntax errors—missing commas, unclosed brackets, or improperly esca",
+    "body": "Structured Data Extraction Use tool_use with JSON schemas as the most reliable approach for guaranteed schema compliance.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q76"
+  },
+  {
+    "id": "exam-questions-1-q77",
+    "title": "Your extraction system categorizes documents into types (invoice, contract, receipt, etc.). Sometimes documents don't cl",
+    "body": "Structured Data Extraction Use an enum with an \"other\" value plus a detail string field for extensible categorization.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q77"
+  },
+  {
+    "id": "exam-questions-1-q78",
+    "title": "You submit 1,000 documents to the Message Batches API. After 4 hours, you receive results for 950 documents. The remaini",
+    "body": "Structured Data Extraction Use the custom_id fields to identify which documents failed, then resubmit only those with modifications.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q78"
+  },
+  {
+    "id": "exam-questions-1-q79",
+    "title": "Your extraction pipeline uses Pydantic for output validation. Sometimes validation fails due to type mismatches—dates in",
+    "body": "Structured Data Extraction Send a follow-up request including the original document, the failed extraction, and the specific validation error for model self-correction.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q79"
+  },
+  {
+    "id": "exam-questions-1-q80",
+    "title": "Your pipeline extracts line items from invoices. Validation shows that in some cases, the sum of extracted line item amo",
+    "body": "Structured Data Extraction Extract both \"calculated_total\" and \"stated_total\", then add a \"total_mismatch\" boolean to flag discrepancies.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q80"
+  },
+  {
+    "id": "exam-questions-1-q81",
+    "title": "Your extraction system reports 97% overall accuracy, which seems excellent. However, when you analyze by document type:\n",
+    "body": "Structured Data Extraction Aggregate accuracy masks significant performance variation across document types.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q81"
+  },
+  {
+    "id": "exam-questions-1-q82",
+    "title": "Your extraction system outputs field-level confidence scores. You want to route low-confidence extractions to human revi",
+    "body": "Structured Data Extraction Calibrate review thresholds using labeled validation sets, not intuition or the model's self-reported values alone.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q82"
+  },
+  {
+    "id": "exam-questions-1-q83",
+    "title": "You're processing a batch of 5,000 documents overnight using the Message Batches API. Your SLA requires results within 3",
+    "body": "Structured Data Extraction Submit batches with a 4-hour processing window buffer to guarantee the 30-hour SLA with 24-hour batch processing.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q83"
+  },
+  {
+    "id": "exam-questions-1-q84",
+    "title": "Your extraction pipeline sometimes fails because required information is simply absent from the source document (not a f",
+    "body": "Structured Data Extraction Implement retries with error feedback; they are ineffective when information is absent, so flag for human review instead.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q84"
+  },
+  {
+    "id": "exam-questions-1-q85",
+    "title": "You have a two-stage extraction pipeline: first extract metadata, then extract detailed content. Sometimes the second st",
+    "body": "Structured Data Extraction Use forced tool selection to ensure `extract_metadata` runs first, then process subsequent steps in follow-up turns.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q85"
+  },
+  {
+    "id": "exam-questions-1-q86",
+    "title": "You want to ensure your extraction system doesn't miss novel error patterns that emerge over time. Currently, you only r",
+    "body": "Structured Data Extraction Implement stratified random sampling of high-confidence extractions for ongoing error rate measurement.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q86"
+  },
+  {
+    "id": "exam-questions-1-q87",
+    "title": "Your extraction pipeline processes purchase orders that specify item quantities. Some orders use numeric quantities (\"5\"",
+    "body": "Structured Data Extraction Include format normalization rules in prompts alongside strict output schemas to handle inconsistent source formatting.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-1-q87"
+  },
+  {
+    "id": "exam-questions-2-q1",
+    "title": "You want to create a custom `/review` slash command that runs your team's standard code review checklist. This command s",
+    "body": "Code Generation with Claude Code In the `.claude/commands/` directory in the project repository.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q1"
+  },
+  {
+    "id": "exam-questions-2-q2",
+    "title": "Your team wants to add a GitHub MCP server to enable PR lookups and CI status checks through Claude Code. Each of the si",
+    "body": "Code Generation with Claude Code Add the server to a project-scoped `.mcp.json` with environment variable expansion.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q2"
+  },
+  {
+    "id": "exam-questions-2-q3",
+    "title": "You've created a `/commit` skill in `.claude/skills/commit/SKILL.md` that your team uses. One developer wants to customi",
+    "body": "Code Generation with Claude Code Create a personal version in `~/.claude/skills/` with a different name like `/my-commit`.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q3"
+  },
+  {
+    "id": "exam-questions-2-q4",
+    "title": "You've been assigned to restructure the team's monolithic application into microservices. This will involve changes acro",
+    "body": "Code Generation with Claude Code Enter plan mode to explore the codebase, understand dependencies, and design an implementation approach before making changes.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q4"
+  },
+  {
+    "id": "exam-questions-2-q5",
+    "title": "Your team has been using Claude Code for several months. Recently, three developers report that Claude correctly follows",
+    "body": "Code Generation with Claude Code The guideline exists in user-level files instead of the project's `.claude/CLAUDE.md`. Move the instruction to the project-level file.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q5"
+  },
+  {
+    "id": "exam-questions-2-q6",
+    "title": "You've found that including 2-3 full exemplar endpoint implementations as context significantly improves consistency whe",
+    "body": "Code Generation with Claude Code Create a skill that references the exemplar endpoints and includes pattern-following instructions, invoked on-demand via slash command.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q6"
+  },
+  {
+    "id": "exam-questions-2-q7",
+    "title": "You're adding error handling wrappers to external API calls across a 120-file codebase. The task has three phases: (1) d",
+    "body": "Code Generation with Claude Code Use the Explore subagent for Phase 1 to isolate verbose output and return a summary, then continue Phases 2-3 in the main conversation.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q7"
+  },
+  {
+    "id": "exam-questions-2-q8",
+    "title": "Your team created an `/analyze-codebase` skill that performs comprehensive analysis (dependency scanning, metrics). Afte",
+    "body": "Code Generation with Claude Code Add `context: fork` to the skill's frontmatter to run the analysis in an isolated sub-agent context.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q8"
+  },
+  {
+    "id": "exam-questions-2-q9",
+    "title": "Your CLAUDE.md has grown to over 400 lines containing standards, conventions, PR checklists, deployment instructions, an",
+    "body": "Code Generation with Claude Code Keep universal standards in CLAUDE.md and create Skills for task-specific workflows with trigger keywords.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q9"
+  },
+  {
+    "id": "exam-questions-2-q10",
+    "title": "You're creating a custom `/explore-alternatives` skill for brainstorming. Developers report that after running this, sub",
+    "body": "Code Generation with Claude Code Add `context: fork` to the skill's frontmatter.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q10"
+  },
+  {
+    "id": "exam-questions-2-q11",
+    "title": "You've asked Claude Code to implement an API response normalization function. After two iterations, the output still doe",
+    "body": "Code Generation with Claude Code Provide 2-3 concrete input-output examples showing the expected transformation.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q11"
+  },
+  {
+    "id": "exam-questions-2-q12",
+    "title": "Your codebase has distinct conventions: React components use functional hooks, API handlers use async/await, and models ",
+    "body": "Code Generation with Claude Code Create rule files in `.claude/rules/` with YAML frontmatter specifying glob patterns.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q12"
+  },
+  {
+    "id": "exam-questions-2-q13",
+    "title": "Logs reveal that when customers include \"account\" in messages, the agent calls `get_customer` 78% of the time. Without \"",
+    "body": "Customer Support Resolution Agent The system prompt contains keyword-sensitive instructions that steer behavior.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q13"
+  },
+  {
+    "id": "exam-questions-2-q14",
+    "title": "In testing, the agent frequently calls `get_customer` when users ask about order status, even though `lookup_order` woul",
+    "body": "Customer Support Resolution Agent Tool descriptions to ensure they clearly distinguish each tool's purpose.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q14"
+  },
+  {
+    "id": "exam-questions-2-q15",
+    "title": "Data shows that in 12% of cases, your agent skips `get_customer` entirely and calls `lookup_order` using only a stated n",
+    "body": "Customer Support Resolution Agent Add a programmatic prerequisite that blocks calls until verification is complete.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q15"
+  },
+  {
+    "id": "exam-questions-2-q16",
+    "title": "Your `get_customer` tool returns all matches when searching by name. Claude currently picks the one with the most recent",
+    "body": "Customer Support Resolution Agent Instruct Claude to ask for an additional identifier when multiple matches are returned.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q16"
+  },
+  {
+    "id": "exam-questions-2-q17",
+    "title": "For simple requests, the agent has a 91% resolution rate. For complex requests (e.g., \"I've been charged twice and I wan",
+    "body": "Customer Support Resolution Agent Decompose the request into distinct concerns and investigate in parallel.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q17"
+  },
+  {
+    "id": "exam-questions-2-q18",
+    "title": "The agent sometimes selects `get_customer` when `lookup_order` is better for ambiguous requests. You decide to add few-s",
+    "body": "Customer Support Resolution Agent Add 4-6 examples targeting ambiguous scenarios with reasoning.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q18"
+  },
+  {
+    "id": "exam-questions-2-q19",
+    "title": "Metrics show your agent averages 4+ API round-trips per resolution. Analysis shows Claude often requests `get_customer` ",
+    "body": "Customer Support Resolution Agent Prompt Claude to batch tool requests per turn.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q19"
+  },
+  {
+    "id": "exam-questions-2-q20",
+    "title": "Satisfaction scores are 15% lower for complex cases. Root cause analysis shows the agent provides accurate resolutions b",
+    "body": "Customer Support Resolution Agent Add a self-critique step where the agent evaluates its draft response.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q20"
+  },
+  {
+    "id": "exam-questions-2-q21",
+    "title": "Your agent uses progressive summarization. Logs show that when context reaches 70%, older turns are summarized. Customer",
+    "body": "Customer Support Resolution Agent Extract transactional facts into a persistent \"case facts\" block.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q21"
+  },
+  {
+    "id": "exam-questions-2-q22",
+    "title": "Logs show the agent misinterprets data from MCP tools: Unix timestamps from `get_customer`, ISO 8601 dates from `lookup_",
+    "body": "Customer Support Resolution Agent Use a PostToolUse hook to intercept and normalize tool results.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q22"
+  },
+  {
+    "id": "exam-questions-2-q23",
+    "title": "The agent achieves 55% first-contact resolution (target is 80%). It escalates straightforward cases (standard damage rep",
+    "body": "Customer Support Resolution Agent Add explicit escalation criteria with few-shot examples.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q23"
+  },
+  {
+    "id": "exam-questions-2-q24",
+    "title": "Accuracy is 94% for single-concern requests but drops to 58% for multi-concern messages. The agent typically addresses o",
+    "body": "Customer Support Resolution Agent Add few-shot examples demonstrating correct reasoning for multi-concern requests.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q24"
+  },
+  {
+    "id": "exam-questions-2-q25",
+    "title": "After retrieving system data, the agent faces uncertainty. Which situation represents the most appropriate trigger for c",
+    "body": "Customer Support Resolution Agent The customer requests a price match against a competitor where policies are silent.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q25"
+  },
+  {
+    "id": "exam-questions-2-q26",
+    "title": "You're implementing the agentic loop for your support agent. After each API call, you need to determine whether to conti",
+    "body": "Customer Support Resolution Agent Check the `stop_reason` field—continue for \"tool_use\", stop for \"end_turn\".",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q26"
+  },
+  {
+    "id": "exam-questions-2-q27",
+    "title": "Security and correctness findings have an 8% false positive rate, while style and documentation findings have 48-52%. De",
+    "body": "Claude Code for CI Temporarily disable high false positive categories while improving prompts.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q27"
+  },
+  {
+    "id": "exam-questions-2-q28",
+    "title": "Your automated review frequently flags acceptable patterns (TODO markers) but misses comments describing behavior the co",
+    "body": "Claude Code for CI Specify explicit criteria for flagging comments.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q28"
+  },
+  {
+    "id": "exam-questions-2-q29",
+    "title": "Your CI pipeline runs Claude Code CLI in `--print` mode. Developers find narrative paragraphs hard to integrate into PR ",
+    "body": "Claude Code for CI Use CLI flags `--output-format json` and `--json-schema`.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q29"
+  },
+  {
+    "id": "exam-questions-2-q30",
+    "title": "Your pipeline includes a pre-merge-commit hook (must be fast) and a \"deep analysis\" that runs overnight. You want to use",
+    "body": "Claude Code for CI Deep analysis only.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q30"
+  },
+  {
+    "id": "exam-questions-2-q31",
+    "title": "Your pipeline script runs `claude \"Analyze this pull request for security issues\"`, but the job hangs indefinitely. Logs",
+    "body": "Claude Code for CI Add the `-p` (or `--print`) flag.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q31"
+  },
+  {
+    "id": "exam-questions-2-q32",
+    "title": "Your application lets Claude request file contents iteratively to understand context before providing feedback. You're e",
+    "body": "Claude Code for CI The asynchronous model prevents executing tools mid-request.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q32"
+  },
+  {
+    "id": "exam-questions-2-q33",
+    "title": "Your manager proposes switching (1) blocking pre-merge checks and (2) overnight technical debt reports to the Batch API ",
+    "body": "Claude Code for CI Use batch processing for technical debt reports only; keep real-time for pre-merge checks.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q33"
+  },
+  {
+    "id": "exam-questions-2-q34",
+    "title": "A PR modifies 14 files. Your single-pass review produces inconsistent results: detailed feedback for some files but supe",
+    "body": "Claude Code for CI Split into focused passes: per-file analysis then integration pass.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q34"
+  },
+  {
+    "id": "exam-questions-2-q35",
+    "title": "Your automated review has a 40% false positive rate. The bottleneck is investigation time; developers must click into ea",
+    "body": "Claude Code for CI Require Claude to include reasoning and confidence assessment inline.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q35"
+  },
+  {
+    "id": "exam-questions-2-q36",
+    "title": "Your automated review suggests 10 test cases for each PR, but 6 are typically duplicates of existing tests.\n\n**What chan",
+    "body": "Claude Code for CI Include the existing test file in the context.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q36"
+  },
+  {
+    "id": "exam-questions-2-q37",
+    "title": "Claude Code generates suggestions, but you notice a pattern: subtle issues like performance regressions or broken edge c",
+    "body": "Claude Code for CI Have a second, independent Claude instance review the changes.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q37"
+  },
+  {
+    "id": "exam-questions-2-q38",
+    "title": "A web search subagent returns results for only 3 of 5 requested categories (timed out on 2). The document analysis subag",
+    "body": "Multi-Agent Research System Structure the synthesis output with coverage annotations.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q38"
+  },
+  {
+    "id": "exam-questions-2-q39",
+    "title": "A colleague suggests having the document analysis agent send its output directly to the synthesis agent instead of routi",
+    "body": "Multi-Agent Research System The coordinator can observe all interactions, handle errors consistently, and control information flow.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q39"
+  },
+  {
+    "id": "exam-questions-2-q40",
+    "title": "When researching a broad topic, the web search agent and document analysis agent investigate the same subtopics, resulti",
+    "body": "Multi-Agent Research System Have the coordinator explicitly partition the research space before delegation.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q40"
+  },
+  {
+    "id": "exam-questions-2-q41",
+    "title": "The synthesis agent frequently returns control to the coordinator to invoke the web search agent for simple fact-checks ",
+    "body": "Multi-Agent Research System Give the synthesis agent a scoped `verify_fact` tool for simple lookups.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q41"
+  },
+  {
+    "id": "exam-questions-2-q42",
+    "title": "The document analysis agent has a `fetch_url` tool. Logs reveal it's frequently fetching search engine result pages to c",
+    "body": "Multi-Agent Research System Replace `fetch_url` with a `load_document` tool that validates document URLs.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q42"
+  },
+  {
+    "id": "exam-questions-2-q43",
+    "title": "Requests to \"analyze the report I uploaded\" are routed to the web search agent 45% of the time instead of the document a",
+    "body": "Multi-Agent Research System Rename the web search tool to `extract_web_results` with a clear description.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q43"
+  },
+  {
+    "id": "exam-questions-2-q44",
+    "title": "The document analysis subagent encounters a corrupted PDF file it cannot parse.\n\n**What is the most effective way to han",
+    "body": "Multi-Agent Research System Return the error with context to the coordinator agent.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q44"
+  },
+  {
+    "id": "exam-questions-2-q45",
+    "title": "A web search agent queries three categories: academic databases (15 papers), industry reports (0 results), and patent da",
+    "body": "Multi-Agent Research System Distinguish access failures from valid empty results.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q45"
+  },
+  {
+    "id": "exam-questions-2-q46",
+    "title": "The web search subagent times out. You need to design how this failure information flows back to the coordinator.\n\n**Whi",
+    "body": "Multi-Agent Research System Return structured error context with failure type, query, partial results, and alternatives.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q46"
+  },
+  {
+    "id": "exam-questions-2-q47",
+    "title": "Combined outputs from search (85k tokens) and document analysis (70k tokens) total 155k tokens, but the synthesis agent ",
+    "body": "Multi-Agent Research System Modify upstream agents to return structured data instead of verbose content.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q47"
+  },
+  {
+    "id": "exam-questions-2-q48",
+    "title": "Document analysis finds two sources with conflicting statistics (40% growth vs 12% growth). Both appear legitimate.\n\n**W",
+    "body": "Multi-Agent Research System Annotate the conflict with source attribution and let the coordinator reconcile.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q48"
+  },
+  {
+    "id": "exam-questions-2-q49",
+    "title": "For a topic like \"impact of AI on creative industries,\" the system produces a report covering only visual arts, missing ",
+    "body": "Multi-Agent Research System The coordinator agent's task decomposition is too narrow.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q49"
+  },
+  {
+    "id": "exam-questions-2-q50",
+    "title": "Web search and document analysis agents have returned findings to the coordinator.\n\n**What is the appropriate next step ",
+    "body": "Multi-Agent Research System The coordinator passes findings to the synthesis agent for unified integration.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q50"
+  },
+  {
+    "id": "exam-questions-2-q51",
+    "title": "Synthesis quality is inconsistent. The agent reliably cites information from the first 15k and final 10k tokens of a 75k",
+    "body": "Multi-Agent Research System Place a key findings summary at the beginning with explicit section headers.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q51"
+  },
+  {
+    "id": "exam-questions-2-q52",
+    "title": "PDF parsing frequently encounters failures (corrupted sections, password protection). Currently, these terminate the sub",
+    "body": "Multi-Agent Research System Have the subagent implement local recovery for transient failures.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-2-q52"
+  },
+  {
+    "id": "exam-questions-3-q1",
+    "title": "The development team is implementing the agentic loop for the support agent. After sending a message to Claude, the code",
+    "body": "Customer Support Resolution Agent Check the `stop_reason` field: `\"tool_use\"` means Claude wants to call a tool, `\"end_turn\"` means it has finished responding.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q1"
+  },
+  {
+    "id": "exam-questions-3-q2",
+    "title": "The support agent must verify a customer's identity before processing any refund. The team is debating how to enforce th",
+    "body": "Customer Support Resolution Agent Programmatic enforcement in the agentic loop code.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q2"
+  },
+  {
+    "id": "exam-questions-3-q3",
+    "title": "The team notices that Claude sometimes calls `escalate_to_human` for simple questions it could answer itself, and someti",
+    "body": "Customer Support Resolution Agent The tool descriptions.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q3"
+  },
+  {
+    "id": "exam-questions-3-q4",
+    "title": "When `process_refund` fails (e.g., the order is outside the refund window), the team wants Claude to provide a helpful e",
+    "body": "Customer Support Resolution Agent Return the tool result with the `isError` flag set to `true`.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q4"
+  },
+  {
+    "id": "exam-questions-3-q5",
+    "title": "After several weeks in production, the team observes that in long conversations with many back-and-forth exchanges, the ",
+    "body": "Customer Support Resolution Agent Maintain a persistent case facts block at the top of the conversation.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q5"
+  },
+  {
+    "id": "exam-questions-3-q6",
+    "title": "The agent needs to hand off to a human agent when it detects certain conditions. The team wants to define clear, determi",
+    "body": "Customer Support Resolution Agent Define programmatic escalation triggers in code while also providing prompt-level guidance.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q6"
+  },
+  {
+    "id": "exam-questions-3-q7",
+    "title": "The team wants the agent to return structured data to the backend system after each resolution — including the resolutio",
+    "body": "Customer Support Resolution Agent Use the `tool_use` pattern with a dedicated tool.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q7"
+  },
+  {
+    "id": "exam-questions-3-q8",
+    "title": "The handoff to a human agent requires passing the full conversation context, customer data, and a summary of actions tak",
+    "body": "Customer Support Resolution Agent Design the tool's parameters to accept a structured summary with full context.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q8"
+  },
+  {
+    "id": "exam-questions-3-q9",
+    "title": "The agent is handling a refund request. The `get_customer` tool returns multiple matches for the customer name provided.",
+    "body": "Customer Support Resolution Agent Instruct Claude to ask for an additional identifier when multiple matches are returned.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q9"
+  },
+  {
+    "id": "exam-questions-3-q10",
+    "title": "For simple requests, the agent has a 91% resolution rate. For complex requests (e.g., \"I've been charged twice and I wan",
+    "body": "Customer Support Resolution Agent Decompose the request into distinct concerns and investigate in parallel.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q10"
+  },
+  {
+    "id": "exam-questions-3-q11",
+    "title": "Metrics show your agent averages 4+ API round-trips per resolution. Analysis shows Claude often requests `get_customer` ",
+    "body": "Customer Support Resolution Agent Prompt Claude to batch tool requests per turn.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q11"
+  },
+  {
+    "id": "exam-questions-3-q12",
+    "title": "Logs show the agent misinterprets data from MCP tools: Unix timestamps from `get_customer`, ISO 8601 dates from `lookup_",
+    "body": "Customer Support Resolution Agent Use a PostToolUse hook to intercept and normalize tool results.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q12"
+  },
+  {
+    "id": "exam-questions-3-q13",
+    "title": "The agent achieves 55% first-contact resolution (target is 80%). It escalates straightforward cases (standard damage rep",
+    "body": "Customer Support Resolution Agent Add explicit escalation criteria with few-shot examples.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q13"
+  },
+  {
+    "id": "exam-questions-3-q14",
+    "title": "Accuracy is 94% for single-concern requests but drops to 58% for multi-concern messages. The agent typically addresses o",
+    "body": "Customer Support Resolution Agent Add few-shot examples demonstrating correct reasoning for multi-concern requests.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q14"
+  },
+  {
+    "id": "exam-questions-3-q15",
+    "title": "The team is choosing the architecture for the multi-agent system. The coordinator receives a query, decomposes it, deleg",
+    "body": "Multi-Agent Research System A hub-and-spoke (orchestrator) pattern.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q15"
+  },
+  {
+    "id": "exam-questions-3-q16",
+    "title": "The team wants to ensure that subagents operate with the minimum necessary context and tools. For example, the web searc",
+    "body": "Multi-Agent Research System Subagent isolation.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q16"
+  },
+  {
+    "id": "exam-questions-3-q17",
+    "title": "During testing, the coordinator decomposes a research query about \"the impact of AI on healthcare\" into a single task: \"",
+    "body": "Multi-Agent Research System A failure to decompose narrowly.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q17"
+  },
+  {
+    "id": "exam-questions-3-q18",
+    "title": "The coordinator needs to send tasks to the web search agent and the document analysis agent simultaneously since their w",
+    "body": "Multi-Agent Research System Spawn the web search and document analysis subagents in parallel.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q18"
+  },
+  {
+    "id": "exam-questions-3-q19",
+    "title": "The coordinator passes the research query to the web search subagent. The subagent returns results, but the coordinator ",
+    "body": "Multi-Agent Research System Pass context between agents using structured metadata.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q19"
+  },
+  {
+    "id": "exam-questions-3-q20",
+    "title": "The web search agent finds that Source A claims a drug is effective, while Source B (a more recent peer-reviewed study) ",
+    "body": "Multi-Agent Research System Present both findings with source attributions and note the conflict explicitly.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q20"
+  },
+  {
+    "id": "exam-questions-3-q21",
+    "title": "The web search subagent encounters a rate limit error from the search API. The coordinator needs to handle this graceful",
+    "body": "Multi-Agent Research System Return a structured error response to the coordinator.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q21"
+  },
+  {
+    "id": "exam-questions-3-q22",
+    "title": "The research report must include proper citations for every claim. The team is concerned that during the multi-hop proce",
+    "body": "Multi-Agent Research System Carry source metadata as structured fields through every stage.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q22"
+  },
+  {
+    "id": "exam-questions-3-q23",
+    "title": "A web search subagent times out. You need to design how this failure information flows back to the coordinator.\n\n**Which",
+    "body": "Multi-Agent Research System Return structured error context with failure type, query, partial results, and alternatives.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q23"
+  },
+  {
+    "id": "exam-questions-3-q24",
+    "title": "Combined outputs from search (85k tokens) and document analysis (70k tokens) total 155k tokens, but the synthesis agent ",
+    "body": "Multi-Agent Research System Modify upstream agents to return structured data instead of verbose content.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q24"
+  },
+  {
+    "id": "exam-questions-3-q25",
+    "title": "Document analysis finds two sources with conflicting statistics (40% growth vs 12% growth). Both appear legitimate.\n\n**W",
+    "body": "Multi-Agent Research System Annotate the conflict with source attribution and let the coordinator reconcile.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q25"
+  },
+  {
+    "id": "exam-questions-3-q26",
+    "title": "For a topic like \"impact of AI on creative industries,\" the system produces a report covering only visual arts, missing ",
+    "body": "Multi-Agent Research System The coordinator agent's task decomposition is too narrow.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q26"
+  },
+  {
+    "id": "exam-questions-3-q27",
+    "title": "Synthesis quality is inconsistent. The agent reliably cites information from the first 15k and final 10k tokens of a 75k",
+    "body": "Multi-Agent Research System Place a key findings summary at the beginning with explicit section headers.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q27"
+  },
+  {
+    "id": "exam-questions-3-q28",
+    "title": "The document analysis subagent encounters a corrupted PDF file it cannot parse.\n\n**What is the most effective way to han",
+    "body": "Multi-Agent Research System Return the error with context to the coordinator agent.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q28"
+  },
+  {
+    "id": "exam-questions-3-q29",
+    "title": "PDF parsing frequently encounters failures (corrupted sections, password protection). Currently, these terminate the sub",
+    "body": "Multi-Agent Research System Have the subagent implement local recovery for transient failures.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q29"
+  },
+  {
+    "id": "exam-questions-3-q30",
+    "title": "The team needs to run Claude Code in the CI environment. A developer proposes using the `CLAUDE_HEADLESS=true` environme",
+    "body": "Claude Code for CI Use the `-p` flag (print mode).",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q30"
+  },
+  {
+    "id": "exam-questions-3-q31",
+    "title": "The team wants Claude Code to output its code review findings as structured JSON so the CI pipeline can parse the result",
+    "body": "Claude Code for CI Use the `-p` flag with the `--output-format json` option.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q31"
+  },
+  {
+    "id": "exam-questions-3-q32",
+    "title": "The CI pipeline runs Claude Code on multiple PRs concurrently. The team is concerned that context or state from one PR's",
+    "body": "Claude Code for CI Each invocation operates in its own isolated session.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q32"
+  },
+  {
+    "id": "exam-questions-3-q33",
+    "title": "The team's initial code review prompt sends the entire PR diff (sometimes 500+ lines across 15+ files) in a single Claud",
+    "body": "Claude Code for CI This is attention dilution.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q33"
+  },
+  {
+    "id": "exam-questions-3-q34",
+    "title": "The team is choosing between the real-time Messages API and the Message Batches API for their code review pipeline. Revi",
+    "body": "Claude Code for CI The Message Batches API.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q34"
+  },
+  {
+    "id": "exam-questions-3-q35",
+    "title": "The team wants to configure Claude Code's behavior specifically for CI runs — for example, instructing it to focus on se",
+    "body": "Claude Code for CI Use the `CLAUDE.md` hierarchy for layered configuration.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q35"
+  },
+  {
+    "id": "exam-questions-3-q36",
+    "title": "The team implements an incremental review strategy: Claude Code reviews only the changed files in a PR rather than the e",
+    "body": "Claude Code for CI Include relevant context files with changed files.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q36"
+  },
+  {
+    "id": "exam-questions-3-q37",
+    "title": "Your automated review frequently flags acceptable patterns (TODO markers) but misses comments describing behavior the co",
+    "body": "Claude Code for CI Specify explicit criteria for flagging comments.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q37"
+  },
+  {
+    "id": "exam-questions-3-q38",
+    "title": "Your pipeline runs Claude Code CLI in `--print` mode. Developers find narrative paragraphs hard to integrate into PR com",
+    "body": "Claude Code for CI Use CLI flags `--output-format json` and `--json-schema`.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q38"
+  },
+  {
+    "id": "exam-questions-3-q39",
+    "title": "Your pipeline includes a pre-merge-commit hook (must be fast) and a \"deep analysis\" that runs overnight. You want to use",
+    "body": "Claude Code for CI Deep analysis only.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q39"
+  },
+  {
+    "id": "exam-questions-3-q40",
+    "title": "Claude Code generates suggestions, but you notice a pattern: subtle issues like performance regressions or broken edge c",
+    "body": "Claude Code for CI Have a second, independent Claude instance review the changes.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q40"
+  },
+  {
+    "id": "exam-questions-3-q41",
+    "title": "The team needs Claude to output extracted data in a precise JSON schema. They are evaluating two approaches: (1) prompti",
+    "body": "Structured Data Extraction The `tool_use` approach.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q41"
+  },
+  {
+    "id": "exam-questions-3-q42",
+    "title": "The team is deciding how to configure `tool_choice` for the extraction pipeline. They want Claude to always call the ext",
+    "body": "Structured Data Extraction `tool_choice` with a specific tool name (forced mode).",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q42"
+  },
+  {
+    "id": "exam-questions-3-q43",
+    "title": "Some documents have fields that may legitimately not be present (e.g., a \"discount\" field on an invoice that has no disc",
+    "body": "Structured Data Extraction Define fields as nullable or optional in the parameter schema.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q43"
+  },
+  {
+    "id": "exam-questions-3-q44",
+    "title": "During testing, the team finds that Claude occasionally extracts dates in inconsistent formats (e.g., \"03/18/2026\" vs. \"",
+    "body": "Structured Data Extraction Provide few-shot examples in the prompt.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q44"
+  },
+  {
+    "id": "exam-questions-3-q45",
+    "title": "The extraction pipeline uses the Message Batches API to process thousands of invoices overnight. The team wants to add a",
+    "body": "Structured Data Extraction No — the Message Batches API does not support multi-turn tool calling.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q45"
+  },
+  {
+    "id": "exam-questions-3-q46",
+    "title": "The team has implemented a self-review step: after Claude extracts data, the same session sends the extraction back to C",
+    "body": "Structured Data Extraction Self-review within the same session retains original reasoning context.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q46"
+  },
+  {
+    "id": "exam-questions-3-q47",
+    "title": "The team is evaluating extraction accuracy across document types. They sample 50 invoices and find 98% field-level accur",
+    "body": "Structured Data Extraction The aggregate metrics trap.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q47"
+  },
+  {
+    "id": "exam-questions-3-q48",
+    "title": "You want to create a custom `/review` slash command that runs your team's standard code review checklist. This command s",
+    "body": "Code Generation with Claude Code In the `.claude/commands/` directory in the project repository.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q48"
+  },
+  {
+    "id": "exam-questions-3-q49",
+    "title": "Your team wants to add a GitHub MCP server to enable PR lookups and CI status checks through Claude Code. Each of the si",
+    "body": "Code Generation with Claude Code Add the server to a project-scoped `.mcp.json` with environment variable expansion.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q49"
+  },
+  {
+    "id": "exam-questions-3-q50",
+    "title": "You've created a `/commit` skill in `.claude/skills/commit/SKILL.md` that your team uses. One developer wants to customi",
+    "body": "Code Generation with Claude Code Create a personal version in `~/.claude/skills/` with a different name like `/my-commit`.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q50"
+  },
+  {
+    "id": "exam-questions-3-q51",
+    "title": "You've been assigned to restructure the team's monolithic application into microservices. This will involve changes acro",
+    "body": "Code Generation with Claude Code Enter plan mode to explore the codebase, understand dependencies, and design an implementation approach before making changes.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q51"
+  },
+  {
+    "id": "exam-questions-3-q52",
+    "title": "Your team has been using Claude Code for several months. Recently, three developers report that Claude correctly follows",
+    "body": "Code Generation with Claude Code The guideline exists in user-level files instead of the project's `.claude/CLAUDE.md`. Move the instruction to the project-level file.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q52"
+  },
+  {
+    "id": "exam-questions-3-q53",
+    "title": "You've found that including 2-3 full exemplar endpoint implementations as context significantly improves consistency whe",
+    "body": "Code Generation with Claude Code Create a skill that references the exemplar endpoints and includes pattern-following instructions, invoked on-demand via slash command.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q53"
+  },
+  {
+    "id": "exam-questions-3-q54",
+    "title": "You're adding error handling wrappers to external API calls across a 120-file codebase. The task has three phases: (1) d",
+    "body": "Code Generation with Claude Code Use the Explore subagent for Phase 1 to isolate verbose output and return a summary, then continue Phases 2-3 in the main conversation.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q54"
+  },
+  {
+    "id": "exam-questions-3-q55",
+    "title": "Your team created an `/analyze-codebase` skill that performs comprehensive analysis (dependency scanning, metrics). Afte",
+    "body": "Code Generation with Claude Code Add `context: fork` to the skill's frontmatter to run the analysis in an isolated sub-agent context.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q55"
+  },
+  {
+    "id": "exam-questions-3-q56",
+    "title": "Your CLAUDE.md has grown to over 400 lines containing standards, conventions, PR checklists, deployment instructions, an",
+    "body": "Code Generation with Claude Code Keep universal standards in CLAUDE.md and create Skills for task-specific workflows with trigger keywords.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q56"
+  },
+  {
+    "id": "exam-questions-3-q57",
+    "title": "You're creating a custom `/explore-alternatives` skill for brainstorming. Developers report that after running this, sub",
+    "body": "Code Generation with Claude Code Add `context: fork` to the skill's frontmatter.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q57"
+  },
+  {
+    "id": "exam-questions-3-q58",
+    "title": "You've asked Claude Code to implement an API response normalization function. After two iterations, the output still doe",
+    "body": "Code Generation with Claude Code Provide 2-3 concrete input-output examples showing the expected transformation.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q58"
+  },
+  {
+    "id": "exam-questions-3-q59",
+    "title": "Your codebase has distinct conventions: React components use functional hooks, API handlers use async/await, and models ",
+    "body": "Code Generation with Claude Code Create rule files in `.claude/rules/` with YAML frontmatter specifying glob patterns.",
+    "type": "question",
+    "url": "practice.html?q=exam-questions-3-q59"
+  },
+  {
+    "id": "index-1",
+    "title": "Parsing natural language to determine loop termination — use `stop_reason`",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-2",
+    "title": "Arbitrary iteration caps as the primary stopping mechanism",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-3",
+    "title": "Checking assistant text content as a completion indicator",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-4",
+    "title": "Prompt-based enforcement for critical business rules — use hooks",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-5",
+    "title": "Same-session self-review (reasoning bias is retained)",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-6",
+    "title": "18 tools per agent instead of 4–5 (degrades selection accuracy)",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-7",
+    "title": "Sentiment-based escalation (sentiment ≠ complexity)",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-8",
+    "title": "Aggregate accuracy metrics masking per-document-type failures",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-9",
+    "title": "Generic error responses (\"search unavailable\") — always include structured context",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-10",
+    "title": "`CLAUDE_HEADLESS` env var or `--batch` flag in CI — neither exists; use `-p`",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-11",
+    "title": "Subagents inheriting parent context automatically — they don't, pass explicitly",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "index-12",
+    "title": "Multiple Task calls across separate turns for parallelism — emit in a single response",
+    "body": "Use the official documented mechanism instead. This is a known exam anti-pattern — reject it immediately during elimination.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-1",
+    "title": "Parse NL for loop termination",
+    "body": "Check `stop_reason` This violates best practices for D1.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-2",
+    "title": "Arbitrary iteration cap as primary stop",
+    "body": "`stop_reason === \"end_turn\"` This violates best practices for D1.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-3",
+    "title": "Check assistant text for completion",
+    "body": "Check `stop_reason` This violates best practices for D1.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-4",
+    "title": "Prompt for guaranteed business rule compliance",
+    "body": "Hook (PostToolUse or interception) This violates best practices for D1.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-5",
+    "title": "Same-session self-review",
+    "body": "Independent review instance This violates best practices for D3/D4.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-6",
+    "title": "18 tools per agent",
+    "body": "4–5 scoped tools per role This violates best practices for D2.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-7",
+    "title": "Sentiment-based escalation",
+    "body": "Explicit criteria + few-shot This violates best practices for D5.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-8",
+    "title": "Aggregate accuracy hiding segment failures",
+    "body": "Stratified accuracy by type/field This violates best practices for D5.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-9",
+    "title": "Generic error response (\"search unavailable\")",
+    "body": "Structured error with category + retryable + context This violates best practices for D2/D5.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-10",
+    "title": "`CLAUDE_HEADLESS` / `--batch` flag",
+    "body": "`-p` / `--print` This violates best practices for D3.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-11",
+    "title": "Subagents inherit parent context",
+    "body": "Explicit context passing in prompt This violates best practices for D1.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-12",
+    "title": "Multiple Task calls across turns for parallel",
+    "body": "Multiple Task calls in one response This violates best practices for D1.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-13",
+    "title": "`~/.claude/CLAUDE.md` for team conventions",
+    "body": "`.claude/CLAUDE.md` (project-level) This violates best practices for D3.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-14",
+    "title": "Suppress errors as empty success",
+    "body": "Structured error with partial results This violates best practices for D5.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-15",
+    "title": "Routing classifier before description improvement",
+    "body": "Improve descriptions first This violates best practices for D2.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-16",
+    "title": "Confidence scoring for escalation decisions",
+    "body": "Explicit criteria with few-shot This violates best practices for D5.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-17",
+    "title": "Consensus across review runs to filter findings",
+    "body": "Independent passes without consensus This violates best practices for D4.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "table-18",
+    "title": "Batch API for blocking pre-merge checks",
+    "body": "Real-time API for blocking workflows This violates best practices for D4.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-1",
+    "title": "Parse the assistant response text for 'task complete' to exit the agentic loop.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-2",
+    "title": "Set `maxIterations = 10` and exit when reached.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-3",
+    "title": "Add a system prompt instruction: 'Always call get_customer before lookup_order.'",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-4",
+    "title": "Use sentiment analysis to detect frustration and escalate when negative sentiment > 0.7.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-5",
+    "title": "Have the synthesis agent review the web search agent's output for accuracy.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-6",
+    "title": "Give the synthesis agent access to all web search, document, and synthesis tools.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-7",
+    "title": "Run the same Claude session that generated the code to review it.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-8",
+    "title": "Switch both the pre-merge check and overnight report to batch API for cost savings.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-9",
+    "title": "Use `CLAUDE_HEADLESS=true` to run Claude Code in CI without interaction.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-10",
+    "title": "Return an empty success result when the search agent times out.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-11",
+    "title": "Put team coding conventions in `~/.claude/CLAUDE.md` for easy access.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-12",
+    "title": "Use aggregate accuracy of 97% to justify removing human review from all document types.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-13",
+    "title": "When the customer says 'this is frustrating,' immediately escalate to a human.",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "drill-14",
+    "title": "Add 3 more instruction paragraphs to clarify the review criteria\" (when few-shot examples are needed).",
+    "body": "Choose the direct, official mechanism from the reference table. This is a classic exam distractor — train yourself to reject it on sight.",
+    "type": "anti-pattern",
+    "url": "anti-patterns.html"
+  },
+  {
+    "id": "day1-1",
+    "title": "What are the two `stop_reason` values the agentic loop uses?",
+    "body": "Day 1 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day1-2",
+    "title": "Name 3 anti-patterns for loop termination",
+    "body": "Day 1 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day1-3",
+    "title": "What is the difference between prompt chaining and dynamic decomposition?",
+    "body": "Day 1 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day1-4",
+    "title": "When must you use a hook instead of a prompt instruction?",
+    "body": "Day 1 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day1-5",
+    "title": "What does a PostToolUse hook do?",
+    "body": "Day 1 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day1-6",
+    "title": "What must a structured escalation handoff contain?",
+    "body": "Day 1 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day2-1",
+    "title": "What must be in `allowedTools` for a coordinator to spawn subagents?",
+    "body": "Day 2 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day2-2",
+    "title": "How do you achieve parallel subagent execution? (one response vs multiple turns)",
+    "body": "Day 2 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day2-3",
+    "title": "What is the difference between `--resume` and `fork_session`?",
+    "body": "Day 2 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day2-4",
+    "title": "When should you start fresh instead of resuming?",
+    "body": "Day 2 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day2-5",
+    "title": "What is the Explore subagent and when do you use it?",
+    "body": "Day 2 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day2-6",
+    "title": "What is a scratchpad file and why does it help?",
+    "body": "Day 2 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day2-7",
+    "title": "What causes context degradation in long sessions?",
+    "body": "Day 2 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day3-1",
+    "title": "Draw the CLAUDE.md hierarchy from memory (3 levels, which is version-controlled)",
+    "body": "Day 3 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day3-2",
+    "title": "What does `@import` do in CLAUDE.md?",
+    "body": "Day 3 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day3-3",
+    "title": "What does `context: fork` do in SKILL.md frontmatter?",
+    "body": "Day 3 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day3-4",
+    "title": "What are the three SKILL.md frontmatter options tested on the exam?",
+    "body": "Day 3 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day3-5",
+    "title": "What is the only correct flag for CI non-interactive mode?",
+    "body": "Day 3 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day3-6",
+    "title": "Name 3 flags/env vars that do NOT exist (distractors)",
+    "body": "Day 3 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day3-7",
+    "title": "When should you use `.claude/rules/` over a subdirectory CLAUDE.md?",
+    "body": "Day 3 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day3-8",
+    "title": "Why must self-review use an independent instance?",
+    "body": "Day 3 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day4-1",
+    "title": "What does `tool_choice: \"any\"` guarantee vs `\"auto\"`?",
+    "body": "Day 4 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day4-2",
+    "title": "What does `tool_use` eliminate? What does it NOT eliminate?",
+    "body": "Day 4 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day4-3",
+    "title": "What makes a field nullable and why does it matter?",
+    "body": "Day 4 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day4-4",
+    "title": "What is the Batch API's processing window and latency SLA?",
+    "body": "Day 4 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day4-5",
+    "title": "Why can't batch API be used for pre-merge checks?",
+    "body": "Day 4 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day4-6",
+    "title": "What is the custom_id field used for in batch processing?",
+    "body": "Day 4 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day4-7",
+    "title": "When are retries effective in validation loops? When are they not?",
+    "body": "Day 4 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day4-8",
+    "title": "Why is same-session self-review an anti-pattern?",
+    "body": "Day 4 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day5-1",
+    "title": "Name the 5 components a good tool description must include",
+    "body": "Day 5 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day5-2",
+    "title": "What are the 4 error categories and their `isRetryable` values?",
+    "body": "Day 5 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day5-3",
+    "title": "What is the difference between an access failure and a valid empty result?",
+    "body": "Day 5 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day5-4",
+    "title": "What is the optimal number of tools per agent?",
+    "body": "Day 5 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day5-5",
+    "title": "What is the difference between project-level and user-level MCP scoping?",
+    "body": "Day 5 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day5-6",
+    "title": "How do you pass credentials in `.mcp.json` without committing secrets?",
+    "body": "Day 5 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day5-7",
+    "title": "What are MCP Resources and when do you use them?",
+    "body": "Day 5 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day5-8",
+    "title": "What is the fallback when Edit fails due to non-unique text?",
+    "body": "Day 5 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day5-9",
+    "title": "What is the correct tool selection sequence for codebase exploration?",
+    "body": "Day 5 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-1",
+    "title": "What is the \"lost in the middle\" effect and how do you mitigate it?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-2",
+    "title": "What are the 3 risks of progressive summarisation?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-3",
+    "title": "When must a customer support agent escalate without attempting resolution?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-4",
+    "title": "Why is sentiment-based escalation an anti-pattern?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-5",
+    "title": "What must a structured error response from a subagent contain?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-6",
+    "title": "What are the 2 suppression anti-patterns in error propagation?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-7",
+    "title": "What is stratified random sampling and why is it needed?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-8",
+    "title": "Why must accuracy be measured by document type, not in aggregate?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-9",
+    "title": "What 4 fields must subagent structured output include for provenance?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  },
+  {
+    "id": "day6-10",
+    "title": "How do you handle conflicting statistics from credible sources?",
+    "body": "Day 6 summary checklist",
+    "type": "checklist",
+    "url": "checklist.html"
+  }
+]

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCA Exam Prep — Course Reader</title>
+    <script src="js/theme-init.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <h1>CCA-F Exam Preparation</h1>
+        <button class="hamburger" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <nav class="site-nav" id="site-nav"></nav>
+        <div class="search-box">
+            <input type="search" id="global-search" class="search-input" placeholder="Search…">
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </header>
+
+    <div class="main-container reader-layout">
+        <aside class="reader-sidebar" id="reader-sidebar">
+            <div class="domain-selector">
+                <h3>Course Days</h3>
+                <ul class="domain-list" id="day-list"></ul>
+            </div>
+        </aside>
+        <article class="reader-content">
+            <div id="reader-body" class="panel">
+                <p style="color:var(--text-muted);">Loading…</p>
+            </div>
+            <div class="related-resources" id="related-resources" style="display:none;">
+                <h3>Related Resources</h3>
+                <ul id="related-links"></ul>
+            </div>
+            <div class="reader-nav">
+                <a class="btn btn-sm" id="prev-day" href="#">← Previous</a>
+                <a class="btn btn-sm" id="next-day" href="#">Next →</a>
+            </div>
+        </article>
+    </div>
+
+    <script type="module">
+        import { renderNav } from './js/nav.js';
+        import { getMermaidTheme } from './js/theme.js';
+
+        renderNav('reader.html');
+        mermaid.initialize({ startOnLoad: false, theme: getMermaidTheme() });
+
+        window.addEventListener('themechange', () => {
+            mermaid.initialize({ startOnLoad: false, theme: getMermaidTheme() });
+            loadDay(currentFile);
+        });
+
+        let meta = null;
+        const params = new URLSearchParams(location.search);
+        let currentFile = params.get('file') || '01_day1_agentic_loops.md';
+
+        async function init() {
+            const res = await fetch('data/course-meta.json');
+            meta = await res.json();
+            renderDayList();
+            await loadDay(currentFile);
+
+            document.getElementById('sidebar-toggle').addEventListener('click', () => {
+                document.getElementById('reader-sidebar').classList.toggle('collapsed');
+            });
+        }
+
+        function renderDayList() {
+            document.getElementById('day-list').innerHTML = meta.days.map((d) => `
+                <li class="domain-item${d.course === currentFile ? ' active' : ''}" data-file="${d.course}">
+                    <div class="domain-color" style="background:var(--accent-primary);"></div>
+                    <div>
+                        <div class="domain-name">Day ${d.day}: ${d.title}</div>
+                        <div class="domain-progress">${d.domain || 'Integration'}</div>
+                    </div>
+                </li>
+            `).join('');
+
+            document.getElementById('day-list').addEventListener('click', (e) => {
+                const item = e.target.closest('.domain-item');
+                if (!item) return;
+                loadDay(item.dataset.file);
+            });
+        }
+
+        async function loadDay(filename) {
+            currentFile = filename;
+            const day = meta.days.find((d) => d.course === filename);
+            history.replaceState(null, '', `?file=${filename}`);
+
+            document.querySelectorAll('.domain-item').forEach((el) => {
+                el.classList.toggle('active', el.dataset.file === filename);
+            });
+
+            const res = await fetch(`course/${filename}`);
+            const md = await res.text();
+            const html = marked.parse(md);
+            const container = document.getElementById('reader-body');
+            container.innerHTML = html;
+
+            container.querySelectorAll('pre code.language-mermaid, code.language-mermaid').forEach((el, i) => {
+                const parent = el.parentElement?.tagName === 'PRE' ? el.parentElement : el;
+                const div = document.createElement('div');
+                div.className = 'mermaid';
+                div.textContent = el.textContent;
+                parent.replaceWith(div);
+            });
+
+            await mermaid.run({ nodes: container.querySelectorAll('.mermaid') });
+
+            renderRelated(day);
+            renderNavButtons(day);
+        }
+
+        function renderRelated(day) {
+            const el = document.getElementById('related-resources');
+            const links = document.getElementById('related-links');
+            if (!day) { el.style.display = 'none'; return; }
+
+            const items = [
+                { href: `reader.html?file=${day.course}`, label: 'Course module' },
+            ];
+            if (day.flashcards) items.push({ href: `flashcards.html?domain=${day.flashcards}`, label: 'Flashcards (domain)' });
+            if (day.domainNum) items.push({ href: `practice.html?domain=${day.domainNum}`, label: 'Practice by domain' });
+            if (day.scenarios?.length) {
+                items.push({ href: `practice.html?scenario=${day.scenarios[0]}`, label: `Practice (${day.scenarios[0]})` });
+            }
+            if (day.day === 7) {
+                items.push({ href: 'checklist.html', label: 'Pre-exam checklist' });
+                items.push({ href: 'anti-patterns.html', label: 'Anti-patterns' });
+            } else {
+                items.push({ href: 'index.html', label: 'Dashboard checklist blocks' });
+            }
+
+            links.innerHTML = items.map((i) => `<li><a href="${i.href}">${i.label}</a></li>`).join('');
+            el.style.display = 'block';
+        }
+
+        function renderNavButtons(day) {
+            if (!day) return;
+            const prev = meta.days.find((d) => d.day === day.day - 1);
+            const next = meta.days.find((d) => d.day === day.day + 1);
+            const prevEl = document.getElementById('prev-day');
+            const nextEl = document.getElementById('next-day');
+            if (prev) { prevEl.href = `?file=${prev.course}`; prevEl.style.visibility = 'visible'; }
+            else prevEl.style.visibility = 'hidden';
+            if (next) { nextEl.href = `?file=${next.course}`; nextEl.style.visibility = 'visible'; }
+            else nextEl.style.visibility = 'hidden';
+        }
+
+        init();
+    </script>
+</body>
+</html>

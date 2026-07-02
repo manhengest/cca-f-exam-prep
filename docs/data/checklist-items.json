@@ -1,0 +1,340 @@
+{
+  "finalReading": [
+    {
+      "id": "final-1",
+      "text": "Exam Guide PDF — all 5 domains, all task statements, all sample questions with explanations",
+      "url": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F8lsy243ftffjjy1cx9lm3o2bw%2Fpublic%2F1773274827%2FClaude+Certified+Architect+%E2%80%93+Foundations+Certification+Exam+Guide.pdf"
+    },
+    {
+      "id": "final-2",
+      "text": "Agent SDK docs — agentic loop, Task tool, hooks, allowedTools, fork_session, --resume",
+      "url": "https://docs.anthropic.com/en/docs/claude-code/sdk"
+    },
+    {
+      "id": "final-3",
+      "text": "Claude Code docs — CLAUDE.md hierarchy, .claude/rules/, .claude/commands/, .claude/skills/ frontmatter",
+      "url": "https://docs.anthropic.com/en/docs/claude-code"
+    },
+    {
+      "id": "final-4",
+      "text": "CLI Reference — -p flag, --output-format json, --json-schema, /compact, /memory",
+      "url": "https://docs.anthropic.com/en/docs/claude-code/cli-reference"
+    },
+    {
+      "id": "final-5",
+      "text": "Tool Use API docs — tool_choice values, stop_reason, JSON schema design",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use"
+    },
+    {
+      "id": "final-6",
+      "text": "Message Batches API — cost, window, custom_id, no multi-turn tool calling",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/message-batches"
+    },
+    {
+      "id": "final-7",
+      "text": "MCP docs — .mcp.json vs ~/.claude.json, isError, resources vs tools",
+      "url": "https://docs.anthropic.com/en/docs/claude-code/mcp"
+    },
+    {
+      "id": "final-8",
+      "text": "Practice exam on Skilljar — complete with explanations, before exam day",
+      "url": "https://anthropic.skilljar.com/accounts/profile/?next=/claude-certified-architect-foundations-access-request/437129"
+    },
+    {
+      "id": "final-9",
+      "text": "Review Day 7 anti-pattern reference table and scenario walkthroughs",
+      "url": "reader.html?file=07_day7_integration_exam.md"
+    }
+  ],
+  "summaryItems": [
+    {
+      "id": "day1-1",
+      "day": 1,
+      "text": "What are the two `stop_reason` values the agentic loop uses?",
+      "section": "summary"
+    },
+    {
+      "id": "day1-2",
+      "day": 1,
+      "text": "Name 3 anti-patterns for loop termination",
+      "section": "summary"
+    },
+    {
+      "id": "day1-3",
+      "day": 1,
+      "text": "What is the difference between prompt chaining and dynamic decomposition?",
+      "section": "summary"
+    },
+    {
+      "id": "day1-4",
+      "day": 1,
+      "text": "When must you use a hook instead of a prompt instruction?",
+      "section": "summary"
+    },
+    {
+      "id": "day1-5",
+      "day": 1,
+      "text": "What does a PostToolUse hook do?",
+      "section": "summary"
+    },
+    {
+      "id": "day1-6",
+      "day": 1,
+      "text": "What must a structured escalation handoff contain?",
+      "section": "summary"
+    },
+    {
+      "id": "day2-1",
+      "day": 2,
+      "text": "What must be in `allowedTools` for a coordinator to spawn subagents?",
+      "section": "summary"
+    },
+    {
+      "id": "day2-2",
+      "day": 2,
+      "text": "How do you achieve parallel subagent execution? (one response vs multiple turns)",
+      "section": "summary"
+    },
+    {
+      "id": "day2-3",
+      "day": 2,
+      "text": "What is the difference between `--resume` and `fork_session`?",
+      "section": "summary"
+    },
+    {
+      "id": "day2-4",
+      "day": 2,
+      "text": "When should you start fresh instead of resuming?",
+      "section": "summary"
+    },
+    {
+      "id": "day2-5",
+      "day": 2,
+      "text": "What is the Explore subagent and when do you use it?",
+      "section": "summary"
+    },
+    {
+      "id": "day2-6",
+      "day": 2,
+      "text": "What is a scratchpad file and why does it help?",
+      "section": "summary"
+    },
+    {
+      "id": "day2-7",
+      "day": 2,
+      "text": "What causes context degradation in long sessions?",
+      "section": "summary"
+    },
+    {
+      "id": "day3-1",
+      "day": 3,
+      "text": "Draw the CLAUDE.md hierarchy from memory (3 levels, which is version-controlled)",
+      "section": "summary"
+    },
+    {
+      "id": "day3-2",
+      "day": 3,
+      "text": "What does `@import` do in CLAUDE.md?",
+      "section": "summary"
+    },
+    {
+      "id": "day3-3",
+      "day": 3,
+      "text": "What does `context: fork` do in SKILL.md frontmatter?",
+      "section": "summary"
+    },
+    {
+      "id": "day3-4",
+      "day": 3,
+      "text": "What are the three SKILL.md frontmatter options tested on the exam?",
+      "section": "summary"
+    },
+    {
+      "id": "day3-5",
+      "day": 3,
+      "text": "What is the only correct flag for CI non-interactive mode?",
+      "section": "summary"
+    },
+    {
+      "id": "day3-6",
+      "day": 3,
+      "text": "Name 3 flags/env vars that do NOT exist (distractors)",
+      "section": "summary"
+    },
+    {
+      "id": "day3-7",
+      "day": 3,
+      "text": "When should you use `.claude/rules/` over a subdirectory CLAUDE.md?",
+      "section": "summary"
+    },
+    {
+      "id": "day3-8",
+      "day": 3,
+      "text": "Why must self-review use an independent instance?",
+      "section": "summary"
+    },
+    {
+      "id": "day4-1",
+      "day": 4,
+      "text": "What does `tool_choice: \"any\"` guarantee vs `\"auto\"`?",
+      "section": "summary"
+    },
+    {
+      "id": "day4-2",
+      "day": 4,
+      "text": "What does `tool_use` eliminate? What does it NOT eliminate?",
+      "section": "summary"
+    },
+    {
+      "id": "day4-3",
+      "day": 4,
+      "text": "What makes a field nullable and why does it matter?",
+      "section": "summary"
+    },
+    {
+      "id": "day4-4",
+      "day": 4,
+      "text": "What is the Batch API's processing window and latency SLA?",
+      "section": "summary"
+    },
+    {
+      "id": "day4-5",
+      "day": 4,
+      "text": "Why can't batch API be used for pre-merge checks?",
+      "section": "summary"
+    },
+    {
+      "id": "day4-6",
+      "day": 4,
+      "text": "What is the custom_id field used for in batch processing?",
+      "section": "summary"
+    },
+    {
+      "id": "day4-7",
+      "day": 4,
+      "text": "When are retries effective in validation loops? When are they not?",
+      "section": "summary"
+    },
+    {
+      "id": "day4-8",
+      "day": 4,
+      "text": "Why is same-session self-review an anti-pattern?",
+      "section": "summary"
+    },
+    {
+      "id": "day5-1",
+      "day": 5,
+      "text": "Name the 5 components a good tool description must include",
+      "section": "summary"
+    },
+    {
+      "id": "day5-2",
+      "day": 5,
+      "text": "What are the 4 error categories and their `isRetryable` values?",
+      "section": "summary"
+    },
+    {
+      "id": "day5-3",
+      "day": 5,
+      "text": "What is the difference between an access failure and a valid empty result?",
+      "section": "summary"
+    },
+    {
+      "id": "day5-4",
+      "day": 5,
+      "text": "What is the optimal number of tools per agent?",
+      "section": "summary"
+    },
+    {
+      "id": "day5-5",
+      "day": 5,
+      "text": "What is the difference between project-level and user-level MCP scoping?",
+      "section": "summary"
+    },
+    {
+      "id": "day5-6",
+      "day": 5,
+      "text": "How do you pass credentials in `.mcp.json` without committing secrets?",
+      "section": "summary"
+    },
+    {
+      "id": "day5-7",
+      "day": 5,
+      "text": "What are MCP Resources and when do you use them?",
+      "section": "summary"
+    },
+    {
+      "id": "day5-8",
+      "day": 5,
+      "text": "What is the fallback when Edit fails due to non-unique text?",
+      "section": "summary"
+    },
+    {
+      "id": "day5-9",
+      "day": 5,
+      "text": "What is the correct tool selection sequence for codebase exploration?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-1",
+      "day": 6,
+      "text": "What is the \"lost in the middle\" effect and how do you mitigate it?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-2",
+      "day": 6,
+      "text": "What are the 3 risks of progressive summarisation?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-3",
+      "day": 6,
+      "text": "When must a customer support agent escalate without attempting resolution?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-4",
+      "day": 6,
+      "text": "Why is sentiment-based escalation an anti-pattern?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-5",
+      "day": 6,
+      "text": "What must a structured error response from a subagent contain?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-6",
+      "day": 6,
+      "text": "What are the 2 suppression anti-patterns in error propagation?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-7",
+      "day": 6,
+      "text": "What is stratified random sampling and why is it needed?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-8",
+      "day": 6,
+      "text": "Why must accuracy be measured by document type, not in aggregate?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-9",
+      "day": 6,
+      "text": "What 4 fields must subagent structured output include for provenance?",
+      "section": "summary"
+    },
+    {
+      "id": "day6-10",
+      "day": 6,
+      "text": "How do you handle conflicting statistics from credible sources?",
+      "section": "summary"
+    }
+  ],
+  "totalItems": 57
+}

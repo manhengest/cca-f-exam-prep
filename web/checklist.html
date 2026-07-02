@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCA Exam Prep — Day 7 Checklist</title>
+    <script src="js/theme-init.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>CCA-F Exam Preparation</h1>
+        <nav class="site-nav" id="site-nav"></nav>
+        <div class="search-box">
+            <input type="search" id="global-search" class="search-input" placeholder="Search…">
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="panel">
+            <div class="progress-ring-wrap">
+                <div class="progress-ring-text" id="progress-text">0 / 0</div>
+                <div>
+                    <div class="progress-bar" style="width:300px;">
+                        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+                    </div>
+                    <p style="color:var(--text-muted);font-size:0.875rem;margin-top:0.5rem;">Complete all items before exam day</p>
+                </div>
+            </div>
+            <label class="checkbox-row">
+                <input type="checkbox" id="incomplete-only">
+                <span>Show incomplete only</span>
+            </label>
+        </div>
+
+        <div class="panel" id="section-final">
+            <div class="collapsible-header" data-target="final-body">
+                <h3>Final Reading Checklist (9)</h3>
+                <span>▼</span>
+            </div>
+            <div class="collapsible-body" id="final-body"></div>
+        </div>
+
+        <div class="panel" id="section-summary">
+            <div class="collapsible-header" data-target="summary-body">
+                <h3>Days 1–6 Summary Rollup (48)</h3>
+                <span>▼</span>
+            </div>
+            <div class="collapsible-body" id="summary-body"></div>
+        </div>
+
+        <div class="panel">
+            <h3>Anti-Pattern Reference</h3>
+            <p style="color:var(--text-secondary);margin-bottom:1rem;">Review the master list before exam day.</p>
+            <a class="btn" href="anti-patterns.html">View Anti-Patterns</a>
+        </div>
+    </main>
+
+    <script type="module">
+        import { renderNav } from './js/nav.js';
+        import { loadState, toggleChecklistItem, getChecklistProgress } from './js/storage.js';
+
+        renderNav('checklist.html');
+
+        let checklistData = null;
+        let showIncompleteOnly = false;
+
+        async function init() {
+            const res = await fetch('data/checklist-items.json');
+            checklistData = await res.json();
+            render();
+            setupCollapsibles();
+            document.getElementById('incomplete-only').addEventListener('change', (e) => {
+                showIncompleteOnly = e.target.checked;
+                render();
+            });
+        }
+
+        function render() {
+            const state = loadState();
+            const { done, total } = getChecklistProgress(checklistData);
+            document.getElementById('progress-text').textContent = `${done} / ${total}`;
+            document.getElementById('progress-fill').style.width = `${Math.round((done / total) * 100)}%`;
+
+            document.getElementById('final-body').innerHTML = checklistData.finalReading
+                .filter((item) => !showIncompleteOnly || !state.checklist[item.id])
+                .map((item) => `
+                    <label class="checkbox-row">
+                        <input type="checkbox" data-id="${item.id}" ${state.checklist[item.id] ? 'checked' : ''}>
+                        <span>${item.url
+                            ? `<a href="${item.url}" target="_blank" rel="noopener">${item.text}</a>`
+                            : item.text}</span>
+                    </label>
+                `).join('');
+
+            const byDay = {};
+            checklistData.summaryItems.forEach((item) => {
+                if (!byDay[item.day]) byDay[item.day] = [];
+                byDay[item.day].push(item);
+            });
+
+            document.getElementById('summary-body').innerHTML = Object.entries(byDay).map(([day, items]) => {
+                const filtered = items.filter((item) => !showIncompleteOnly || !state.checklist[item.id]);
+                if (!filtered.length) return '';
+                return `
+                    <h4 style="margin:1rem 0 0.5rem;color:var(--text-muted);">Day ${day}</h4>
+                    ${filtered.map((item) => `
+                        <label class="checkbox-row">
+                            <input type="checkbox" data-id="${item.id}" ${state.checklist[item.id] ? 'checked' : ''}>
+                            <span>${item.text}</span>
+                        </label>
+                    `).join('')}
+                `;
+            }).join('');
+
+            document.querySelectorAll('input[data-id]').forEach((cb) => {
+                cb.addEventListener('change', () => {
+                    toggleChecklistItem(cb.dataset.id, cb.checked);
+                    render();
+                });
+            });
+
+        }
+
+        function setupCollapsibles() {
+            document.querySelectorAll('.collapsible-header').forEach((header) => {
+                header.addEventListener('click', () => {
+                    const body = document.getElementById(header.dataset.target);
+                    body.classList.toggle('collapsed');
+                });
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>

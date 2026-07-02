@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCA Exam Prep — Dashboard</title>
+    <script src="js/theme-init.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>CCA-F Exam Preparation</h1>
+        <nav class="site-nav" id="site-nav"></nav>
+        <div class="search-box">
+            <input type="search" id="global-search" class="search-input" placeholder="Search…" aria-label="Search">
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+                <h2>Current Study Day</h2>
+                <div>
+                    <label for="day-selector" style="color:var(--text-muted);font-size:0.875rem;margin-right:0.5rem;">Day</label>
+                    <select id="day-selector" style="padding:0.5rem;border-radius:6px;background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-color);"></select>
+                </div>
+            </div>
+            <p id="day-focus" style="color:var(--text-secondary);margin-bottom:1rem;"></p>
+            <div id="weak-area" class="weak-area-hint" style="display:none;margin-bottom:1rem;"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Today's Schedule</h2>
+            <table class="schedule-table" id="schedule-table">
+                <thead><tr><th>Block</th><th>Time</th><th>Activity</th><th>Done</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section class="panel">
+            <h2>7-Day Study Plan</h2>
+            <div class="day-grid" id="day-grid"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Quick Actions</h2>
+            <div class="quick-actions" id="quick-actions"></div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { renderNav } from './js/nav.js';
+        import {
+            loadState, setCurrentDay, setDayBlock, getDayCompletionPercent, getWeakArea
+        } from './js/storage.js';
+
+        renderNav('index.html');
+
+        let meta = null;
+        let checklistData = null;
+
+        async function init() {
+            const [metaRes, checklistRes] = await Promise.all([
+                fetch('data/course-meta.json'),
+                fetch('data/checklist-items.json'),
+            ]);
+            meta = await metaRes.json();
+            checklistData = await checklistRes.json();
+
+            const state = loadState();
+            renderDaySelector(state.currentDay);
+            renderSchedule(state.currentDay);
+            renderDayGrid(state.currentDay);
+            renderQuickActions(state.currentDay);
+            renderWeakArea();
+        }
+
+        function renderDaySelector(currentDay) {
+            const sel = document.getElementById('day-selector');
+            sel.innerHTML = meta.days.map((d) =>
+                `<option value="${d.day}"${d.day === currentDay ? ' selected' : ''}>Day ${d.day}: ${d.title}</option>`
+            ).join('');
+            sel.addEventListener('change', () => {
+                const day = Number(sel.value);
+                setCurrentDay(day);
+                renderSchedule(day);
+                renderDayGrid(day);
+                renderQuickActions(day);
+                document.querySelectorAll('.day-card').forEach((c) => {
+                    c.classList.toggle('active', Number(c.dataset.day) === day);
+                });
+            });
+        }
+
+        function renderSchedule(day) {
+            const dayInfo = meta.days.find((d) => d.day === day);
+            document.getElementById('day-focus').textContent =
+                dayInfo.domain
+                    ? `Focus: ${dayInfo.domain} (${dayInfo.weight}% exam weight) — Scenarios: ${dayInfo.scenarios.join(', ')}`
+                    : 'Final integration, anti-pattern review, and exam strategy.';
+
+            const progress = loadState().dayProgress[day] || {};
+            const tbody = document.querySelector('#schedule-table tbody');
+            tbody.innerHTML = meta.scheduleBlocks.map((block) => `
+                <tr>
+                    <td>${block.label}</td>
+                    <td>${block.time}</td>
+                    <td>${block.activity}</td>
+                    <td><input type="checkbox" data-block="${block.id}" ${progress[block.id] ? 'checked' : ''}></td>
+                </tr>
+            `).join('');
+
+            tbody.querySelectorAll('input').forEach((cb) => {
+                cb.addEventListener('change', () => {
+                    setDayBlock(day, cb.dataset.block, cb.checked);
+                    renderDayGrid(day);
+                });
+            });
+        }
+
+        function renderDayGrid(activeDay) {
+            const grid = document.getElementById('day-grid');
+            grid.innerHTML = meta.days.map((d) => {
+                const pct = getDayCompletionPercent(d.day);
+                return `
+                    <div class="day-card${d.day === activeDay ? ' active' : ''}" data-day="${d.day}">
+                        <div class="day-card-header">
+                            <span class="badge ${d.domain ? d.domain.toLowerCase() : 'scenario'}">Day ${d.day}</span>
+                            <span style="font-size:0.8rem;color:var(--text-muted);">${pct}%</span>
+                        </div>
+                        <h3>${d.title}</h3>
+                        <div class="day-card-meta">${d.domain ? `${d.domain} • ${d.weight}%` : 'Integration & Exam'}</div>
+                        <div class="progress-bar" style="margin-top:0.75rem;">
+                            <div class="progress-fill" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            grid.querySelectorAll('.day-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    const day = Number(card.dataset.day);
+                    document.getElementById('day-selector').value = day;
+                    setCurrentDay(day);
+                    renderSchedule(day);
+                    renderDayGrid(day);
+                    renderQuickActions(day);
+                });
+            });
+        }
+
+        function renderQuickActions(day) {
+            const dayInfo = meta.days.find((d) => d.day === day);
+            const actions = document.getElementById('quick-actions');
+            const links = [
+                { href: `reader.html?file=${dayInfo.course}`, label: 'Read Course' },
+            ];
+
+            if (dayInfo.flashcards) {
+                links.push({ href: `flashcards.html?domain=${dayInfo.flashcards}`, label: 'Flashcards' });
+            }
+            if (dayInfo.domainNum) {
+                links.push({ href: `practice.html?domain=${dayInfo.domainNum}`, label: 'Practice by Domain' });
+            }
+            if (dayInfo.scenarios?.length) {
+                links.push({ href: `practice.html?scenario=${dayInfo.scenarios[0]}`, label: 'Practice by Scenario' });
+            }
+            links.push(
+                { href: 'anti-patterns.html', label: 'Anti-Patterns' },
+                { href: 'checklist.html', label: 'Day 7 Checklist' },
+                { href: 'practice.html?mode=exam', label: 'Exam Simulation' },
+            );
+
+            actions.innerHTML = links.map((l) =>
+                `<a class="btn" href="${l.href}">${l.label}</a>`
+            ).join('');
+        }
+
+        function renderWeakArea() {
+            const weak = getWeakArea(meta.domains);
+            const el = document.getElementById('weak-area');
+            if (!weak) { el.style.display = 'none'; return; }
+            el.style.display = 'block';
+            el.textContent = `${weak.domain.key} at ${weak.accuracy}% accuracy — ${weak.domain.weight}% of exam. Consider extra practice.`;
+        }
+
+        init();
+    </script>
+</body>
+</html>

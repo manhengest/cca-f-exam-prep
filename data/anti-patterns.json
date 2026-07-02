@@ -1,0 +1,1356 @@
+{
+  "index": [
+    {
+      "id": "index-1",
+      "statement": "Parsing natural language to determine loop termination — use `stop_reason`",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-2",
+      "statement": "Arbitrary iteration caps as the primary stopping mechanism",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-3",
+      "statement": "Checking assistant text content as a completion indicator",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-4",
+      "statement": "Prompt-based enforcement for critical business rules — use hooks",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-5",
+      "statement": "Same-session self-review (reasoning bias is retained)",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-6",
+      "statement": "18 tools per agent instead of 4–5 (degrades selection accuracy)",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-7",
+      "statement": "Sentiment-based escalation (sentiment ≠ complexity)",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 5,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-8",
+      "statement": "Aggregate accuracy metrics masking per-document-type failures",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 5,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-9",
+      "statement": "Generic error responses (\"search unavailable\") — always include structured context",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 2,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-10",
+      "statement": "`CLAUDE_HEADLESS` env var or `--batch` flag in CI — neither exists; use `-p`",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 3,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-11",
+      "statement": "Subagents inheriting parent context automatically — they don't, pass explicitly",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 3,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-12",
+      "statement": "Multiple Task calls across separate turns for parallelism — emit in a single response",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    }
+  ],
+  "table": [
+    {
+      "id": "table-1",
+      "statement": "Parse NL for loop termination",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Check `stop_reason`",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-2",
+      "statement": "Arbitrary iteration cap as primary stop",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "`stop_reason === \"end_turn\"`",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-3",
+      "statement": "Check assistant text for completion",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Check `stop_reason`",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-4",
+      "statement": "Prompt for guaranteed business rule compliance",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Hook (PostToolUse or interception)",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-5",
+      "statement": "Same-session self-review",
+      "whyWrong": "This violates best practices for D3/D4.",
+      "correctApproach": "Independent review instance",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-6",
+      "statement": "18 tools per agent",
+      "whyWrong": "This violates best practices for D2.",
+      "correctApproach": "4–5 scoped tools per role",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-7",
+      "statement": "Sentiment-based escalation",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Explicit criteria + few-shot",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-8",
+      "statement": "Aggregate accuracy hiding segment failures",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Stratified accuracy by type/field",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-9",
+      "statement": "Generic error response (\"search unavailable\")",
+      "whyWrong": "This violates best practices for D2/D5.",
+      "correctApproach": "Structured error with category + retryable + context",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-10",
+      "statement": "`CLAUDE_HEADLESS` / `--batch` flag",
+      "whyWrong": "This violates best practices for D3.",
+      "correctApproach": "`-p` / `--print`",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-11",
+      "statement": "Subagents inherit parent context",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Explicit context passing in prompt",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-12",
+      "statement": "Multiple Task calls across turns for parallel",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Multiple Task calls in one response",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-13",
+      "statement": "`~/.claude/CLAUDE.md` for team conventions",
+      "whyWrong": "This violates best practices for D3.",
+      "correctApproach": "`.claude/CLAUDE.md` (project-level)",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-14",
+      "statement": "Suppress errors as empty success",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Structured error with partial results",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-15",
+      "statement": "Routing classifier before description improvement",
+      "whyWrong": "This violates best practices for D2.",
+      "correctApproach": "Improve descriptions first",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-16",
+      "statement": "Confidence scoring for escalation decisions",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Explicit criteria with few-shot",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-17",
+      "statement": "Consensus across review runs to filter findings",
+      "whyWrong": "This violates best practices for D4.",
+      "correctApproach": "Independent passes without consensus",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-18",
+      "statement": "Batch API for blocking pre-merge checks",
+      "whyWrong": "This violates best practices for D4.",
+      "correctApproach": "Real-time API for blocking workflows",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    }
+  ],
+  "drill": [
+    {
+      "id": "drill-1",
+      "statement": "Parse the assistant response text for 'task complete' to exit the agentic loop.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-2",
+      "statement": "Set `maxIterations = 10` and exit when reached.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-3",
+      "statement": "Add a system prompt instruction: 'Always call get_customer before lookup_order.'",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-4",
+      "statement": "Use sentiment analysis to detect frustration and escalate when negative sentiment > 0.7.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-5",
+      "statement": "Have the synthesis agent review the web search agent's output for accuracy.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-6",
+      "statement": "Give the synthesis agent access to all web search, document, and synthesis tools.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-7",
+      "statement": "Run the same Claude session that generated the code to review it.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-8",
+      "statement": "Switch both the pre-merge check and overnight report to batch API for cost savings.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-9",
+      "statement": "Use `CLAUDE_HEADLESS=true` to run Claude Code in CI without interaction.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-10",
+      "statement": "Return an empty success result when the search agent times out.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-11",
+      "statement": "Put team coding conventions in `~/.claude/CLAUDE.md` for easy access.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-12",
+      "statement": "Use aggregate accuracy of 97% to justify removing human review from all document types.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-13",
+      "statement": "When the customer says 'this is frustrating,' immediately escalate to a human.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-14",
+      "statement": "Add 3 more instruction paragraphs to clarify the review criteria\" (when few-shot examples are needed).",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    }
+  ],
+  "drillOnly": [
+    {
+      "id": "drill-1",
+      "statement": "Parse the assistant response text for 'task complete' to exit the agentic loop.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-2",
+      "statement": "Set `maxIterations = 10` and exit when reached.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-3",
+      "statement": "Add a system prompt instruction: 'Always call get_customer before lookup_order.'",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-4",
+      "statement": "Use sentiment analysis to detect frustration and escalate when negative sentiment > 0.7.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-5",
+      "statement": "Have the synthesis agent review the web search agent's output for accuracy.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-6",
+      "statement": "Give the synthesis agent access to all web search, document, and synthesis tools.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-7",
+      "statement": "Run the same Claude session that generated the code to review it.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-8",
+      "statement": "Switch both the pre-merge check and overnight report to batch API for cost savings.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-9",
+      "statement": "Use `CLAUDE_HEADLESS=true` to run Claude Code in CI without interaction.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-10",
+      "statement": "Return an empty success result when the search agent times out.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-11",
+      "statement": "Put team coding conventions in `~/.claude/CLAUDE.md` for easy access.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-12",
+      "statement": "Use aggregate accuracy of 97% to justify removing human review from all document types.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-13",
+      "statement": "When the customer says 'this is frustrating,' immediately escalate to a human.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-14",
+      "statement": "Add 3 more instruction paragraphs to clarify the review criteria\" (when few-shot examples are needed).",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    }
+  ],
+  "all": [
+    {
+      "id": "index-1",
+      "statement": "Parsing natural language to determine loop termination — use `stop_reason`",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-2",
+      "statement": "Arbitrary iteration caps as the primary stopping mechanism",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-3",
+      "statement": "Checking assistant text content as a completion indicator",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-4",
+      "statement": "Prompt-based enforcement for critical business rules — use hooks",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-5",
+      "statement": "Same-session self-review (reasoning bias is retained)",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-6",
+      "statement": "18 tools per agent instead of 4–5 (degrades selection accuracy)",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-7",
+      "statement": "Sentiment-based escalation (sentiment ≠ complexity)",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 5,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-8",
+      "statement": "Aggregate accuracy metrics masking per-document-type failures",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 5,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-9",
+      "statement": "Generic error responses (\"search unavailable\") — always include structured context",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 2,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-10",
+      "statement": "`CLAUDE_HEADLESS` env var or `--batch` flag in CI — neither exists; use `-p`",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 3,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-11",
+      "statement": "Subagents inheriting parent context automatically — they don't, pass explicitly",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 3,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "index-12",
+      "statement": "Multiple Task calls across separate turns for parallelism — emit in a single response",
+      "whyWrong": "This is a known exam anti-pattern — reject it immediately during elimination.",
+      "correctApproach": "Use the official documented mechanism instead.",
+      "domain": 1,
+      "sourceDay": 0,
+      "source": "index",
+      "category": "recognition"
+    },
+    {
+      "id": "table-1",
+      "statement": "Parse NL for loop termination",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Check `stop_reason`",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-2",
+      "statement": "Arbitrary iteration cap as primary stop",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "`stop_reason === \"end_turn\"`",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-3",
+      "statement": "Check assistant text for completion",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Check `stop_reason`",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-4",
+      "statement": "Prompt for guaranteed business rule compliance",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Hook (PostToolUse or interception)",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-5",
+      "statement": "Same-session self-review",
+      "whyWrong": "This violates best practices for D3/D4.",
+      "correctApproach": "Independent review instance",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-6",
+      "statement": "18 tools per agent",
+      "whyWrong": "This violates best practices for D2.",
+      "correctApproach": "4–5 scoped tools per role",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-7",
+      "statement": "Sentiment-based escalation",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Explicit criteria + few-shot",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-8",
+      "statement": "Aggregate accuracy hiding segment failures",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Stratified accuracy by type/field",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-9",
+      "statement": "Generic error response (\"search unavailable\")",
+      "whyWrong": "This violates best practices for D2/D5.",
+      "correctApproach": "Structured error with category + retryable + context",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-10",
+      "statement": "`CLAUDE_HEADLESS` / `--batch` flag",
+      "whyWrong": "This violates best practices for D3.",
+      "correctApproach": "`-p` / `--print`",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-11",
+      "statement": "Subagents inherit parent context",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Explicit context passing in prompt",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-12",
+      "statement": "Multiple Task calls across turns for parallel",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Multiple Task calls in one response",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-13",
+      "statement": "`~/.claude/CLAUDE.md` for team conventions",
+      "whyWrong": "This violates best practices for D3.",
+      "correctApproach": "`.claude/CLAUDE.md` (project-level)",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-14",
+      "statement": "Suppress errors as empty success",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Structured error with partial results",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-15",
+      "statement": "Routing classifier before description improvement",
+      "whyWrong": "This violates best practices for D2.",
+      "correctApproach": "Improve descriptions first",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-16",
+      "statement": "Confidence scoring for escalation decisions",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Explicit criteria with few-shot",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-17",
+      "statement": "Consensus across review runs to filter findings",
+      "whyWrong": "This violates best practices for D4.",
+      "correctApproach": "Independent passes without consensus",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-18",
+      "statement": "Batch API for blocking pre-merge checks",
+      "whyWrong": "This violates best practices for D4.",
+      "correctApproach": "Real-time API for blocking workflows",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "drill-1",
+      "statement": "Parse the assistant response text for 'task complete' to exit the agentic loop.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-2",
+      "statement": "Set `maxIterations = 10` and exit when reached.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-3",
+      "statement": "Add a system prompt instruction: 'Always call get_customer before lookup_order.'",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-4",
+      "statement": "Use sentiment analysis to detect frustration and escalate when negative sentiment > 0.7.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-5",
+      "statement": "Have the synthesis agent review the web search agent's output for accuracy.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-6",
+      "statement": "Give the synthesis agent access to all web search, document, and synthesis tools.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-7",
+      "statement": "Run the same Claude session that generated the code to review it.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-8",
+      "statement": "Switch both the pre-merge check and overnight report to batch API for cost savings.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-9",
+      "statement": "Use `CLAUDE_HEADLESS=true` to run Claude Code in CI without interaction.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-10",
+      "statement": "Return an empty success result when the search agent times out.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-11",
+      "statement": "Put team coding conventions in `~/.claude/CLAUDE.md` for easy access.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-12",
+      "statement": "Use aggregate accuracy of 97% to justify removing human review from all document types.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-13",
+      "statement": "When the customer says 'this is frustrating,' immediately escalate to a human.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-14",
+      "statement": "Add 3 more instruction paragraphs to clarify the review criteria\" (when few-shot examples are needed).",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    }
+  ],
+  "recognitionPool": [
+    {
+      "id": "table-1",
+      "statement": "Parse NL for loop termination",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Check `stop_reason`",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-2",
+      "statement": "Arbitrary iteration cap as primary stop",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "`stop_reason === \"end_turn\"`",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-3",
+      "statement": "Check assistant text for completion",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Check `stop_reason`",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-4",
+      "statement": "Prompt for guaranteed business rule compliance",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Hook (PostToolUse or interception)",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-5",
+      "statement": "Same-session self-review",
+      "whyWrong": "This violates best practices for D3/D4.",
+      "correctApproach": "Independent review instance",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-6",
+      "statement": "18 tools per agent",
+      "whyWrong": "This violates best practices for D2.",
+      "correctApproach": "4–5 scoped tools per role",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-7",
+      "statement": "Sentiment-based escalation",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Explicit criteria + few-shot",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-8",
+      "statement": "Aggregate accuracy hiding segment failures",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Stratified accuracy by type/field",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-9",
+      "statement": "Generic error response (\"search unavailable\")",
+      "whyWrong": "This violates best practices for D2/D5.",
+      "correctApproach": "Structured error with category + retryable + context",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-10",
+      "statement": "`CLAUDE_HEADLESS` / `--batch` flag",
+      "whyWrong": "This violates best practices for D3.",
+      "correctApproach": "`-p` / `--print`",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-11",
+      "statement": "Subagents inherit parent context",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Explicit context passing in prompt",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-12",
+      "statement": "Multiple Task calls across turns for parallel",
+      "whyWrong": "This violates best practices for D1.",
+      "correctApproach": "Multiple Task calls in one response",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-13",
+      "statement": "`~/.claude/CLAUDE.md` for team conventions",
+      "whyWrong": "This violates best practices for D3.",
+      "correctApproach": "`.claude/CLAUDE.md` (project-level)",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-14",
+      "statement": "Suppress errors as empty success",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Structured error with partial results",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-15",
+      "statement": "Routing classifier before description improvement",
+      "whyWrong": "This violates best practices for D2.",
+      "correctApproach": "Improve descriptions first",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-16",
+      "statement": "Confidence scoring for escalation decisions",
+      "whyWrong": "This violates best practices for D5.",
+      "correctApproach": "Explicit criteria with few-shot",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-17",
+      "statement": "Consensus across review runs to filter findings",
+      "whyWrong": "This violates best practices for D4.",
+      "correctApproach": "Independent passes without consensus",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    },
+    {
+      "id": "table-18",
+      "statement": "Batch API for blocking pre-merge checks",
+      "whyWrong": "This violates best practices for D4.",
+      "correctApproach": "Real-time API for blocking workflows",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-table",
+      "category": "reference"
+    }
+  ],
+  "eliminationPool": [
+    {
+      "id": "drill-1",
+      "statement": "Parse the assistant response text for 'task complete' to exit the agentic loop.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-2",
+      "statement": "Set `maxIterations = 10` and exit when reached.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-3",
+      "statement": "Add a system prompt instruction: 'Always call get_customer before lookup_order.'",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-4",
+      "statement": "Use sentiment analysis to detect frustration and escalate when negative sentiment > 0.7.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-5",
+      "statement": "Have the synthesis agent review the web search agent's output for accuracy.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 1,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-6",
+      "statement": "Give the synthesis agent access to all web search, document, and synthesis tools.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 2,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-7",
+      "statement": "Run the same Claude session that generated the code to review it.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-8",
+      "statement": "Switch both the pre-merge check and overnight report to batch API for cost savings.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-9",
+      "statement": "Use `CLAUDE_HEADLESS=true` to run Claude Code in CI without interaction.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-10",
+      "statement": "Return an empty success result when the search agent times out.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-11",
+      "statement": "Put team coding conventions in `~/.claude/CLAUDE.md` for easy access.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 3,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-12",
+      "statement": "Use aggregate accuracy of 97% to justify removing human review from all document types.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-13",
+      "statement": "When the customer says 'this is frustrating,' immediately escalate to a human.",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 5,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    },
+    {
+      "id": "drill-14",
+      "statement": "Add 3 more instruction paragraphs to clarify the review criteria\" (when few-shot examples are needed).",
+      "whyWrong": "This is a classic exam distractor — train yourself to reject it on sight.",
+      "correctApproach": "Choose the direct, official mechanism from the reference table.",
+      "domain": 4,
+      "sourceDay": 7,
+      "source": "day7-drill",
+      "category": "drill"
+    }
+  ]
+}

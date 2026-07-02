@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCA Exam Prep — Practice</title>
+    <script src="js/theme-init.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>CCA-F Exam Preparation</h1>
+        <nav class="site-nav" id="site-nav"></nav>
+        <div class="search-box">
+            <input type="search" id="global-search" class="search-input" placeholder="Search…">
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </header>
+
+    <div class="main-container with-sidebar" id="setup-view">
+        <aside class="sidebar">
+            <div class="panel">
+                <h3>Study Mode</h3>
+                <div class="filter-chips" id="mode-chips">
+                    <button class="filter-chip active" data-mode="domain">By Domain</button>
+                    <button class="filter-chip" data-mode="scenario">By Scenario</button>
+                    <button class="filter-chip" data-mode="set">By Set</button>
+                    <button class="filter-chip" data-mode="exam">Exam Simulation</button>
+                </div>
+                <div id="filter-area" style="margin-top:1rem;"></div>
+                <button class="btn btn-primary" id="start-btn" style="margin-top:1.5rem;width:100%;justify-content:center;">Start Practice</button>
+            </div>
+        </aside>
+        <div class="content-area">
+            <div class="panel">
+                <h2>Choose Your Practice Mode</h2>
+                <p style="color:var(--text-secondary);line-height:1.7;">
+                    Filter by domain (D1–D5), exam scenario (S1–S6), or progressive practice sets.
+                    Exam simulation runs 60 random questions with a 90-minute timer and no back navigation.
+                </p>
+                <p style="color:var(--text-muted);font-size:0.875rem;margin-top:1rem;">
+                    Pass threshold reference: 720/1000 scaled (~72%). Practice scores are estimates only.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container with-sidebar" id="quiz-view" style="display:none;">
+        <aside class="sidebar">
+            <div class="panel score-sidebar">
+                <h3>Progress</h3>
+                <div id="quiz-progress"></div>
+                <div id="timer-display" class="timer" style="display:none;margin-top:1rem;"></div>
+                <h3 style="margin-top:1.5rem;">Domain Scores</h3>
+                <div id="domain-scores"></div>
+                <h3 style="margin-top:1rem;">Scenario Scores</h3>
+                <div id="scenario-scores"></div>
+            </div>
+        </aside>
+        <div class="content-area">
+            <div class="panel" id="question-panel">
+                <div style="margin-bottom:1rem;">
+                    <span class="badge scenario" id="q-scenario"></span>
+                    <span class="badge" id="q-domain"></span>
+                </div>
+                <p id="q-stem" style="font-size:1.125rem;line-height:1.7;margin-bottom:1.5rem;"></p>
+                <div id="q-options"></div>
+                <div class="explanation-panel" id="explanation"></div>
+                <div style="margin-top:1.5rem;display:flex;gap:0.75rem;">
+                    <button class="btn btn-primary" id="next-q-btn" style="display:none;">Next Question →</button>
+                    <button class="btn" id="quit-btn">End Session</button>
+                </div>
+            </div>
+            <div class="panel" id="results-panel" style="display:none;">
+                <h2>Session Results</h2>
+                <p id="results-summary" style="font-size:1.25rem;margin:1rem 0;"></p>
+                <p id="readiness-note" style="color:var(--text-secondary);margin-bottom:1.5rem;"></p>
+                <button class="btn btn-primary" id="restart-btn">Practice Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { renderNav } from './js/nav.js';
+        import { loadState, recordPracticeAttempt } from './js/storage.js';
+        import { formatText } from './js/format.js';
+
+        renderNav('practice.html');
+
+        let allQuestions = [];
+        let meta = null;
+        let session = [];
+        let index = 0;
+        let correct = 0;
+        let mode = 'domain';
+        let filterValue = '1';
+        let examMode = false;
+        let timerInterval = null;
+        let timeLeft = 90 * 60;
+
+        const params = new URLSearchParams(location.search);
+        if (params.get('mode') === 'exam') mode = 'exam';
+        if (params.get('domain')) { mode = 'domain'; filterValue = params.get('domain'); }
+        if (params.get('scenario')) { mode = 'scenario'; filterValue = params.get('scenario'); }
+        if (params.get('set')) { mode = 'set'; filterValue = params.get('set'); }
+        if (params.get('q')) { /* deep link handled after load */ }
+
+        async function init() {
+            const [qRes, metaRes] = await Promise.all([
+                fetch('data/questions.json'),
+                fetch('data/course-meta.json'),
+            ]);
+            allQuestions = await qRes.json();
+            meta = await metaRes.json();
+            renderFilters();
+            updateScoreSidebar();
+
+            const qId = params.get('q');
+            if (qId) {
+                const q = allQuestions.find((x) => x.id === qId);
+                if (q) { session = [q]; startQuiz(); }
+            }
+        }
+
+        function renderFilters() {
+            const area = document.getElementById('filter-area');
+            document.querySelectorAll('#mode-chips .filter-chip').forEach((chip) => {
+                chip.classList.toggle('active', chip.dataset.mode === mode);
+            });
+
+            if (mode === 'domain') {
+                area.innerHTML = `<div class="filter-group"><label>Domain</label><div class="filter-chips" id="value-chips">
+                    ${meta.domains.map((d) => `<button class="filter-chip${filterValue === String(d.id) ? ' active' : ''}" data-value="${d.id}">D${d.id}</button>`).join('')}
+                </div></div>`;
+            } else if (mode === 'scenario') {
+                area.innerHTML = `<div class="filter-group"><label>Scenario</label><div class="filter-chips" id="value-chips">
+                    ${meta.scenarioPresets.map((p) => `<button class="filter-chip" data-preset="${p.id}">${p.name}</button>`).join('')}
+                    ${meta.scenarios.map((s) => `<button class="filter-chip${filterValue === s.id ? ' active' : ''}" data-value="${s.id}">${s.id}</button>`).join('')}
+                </div></div>`;
+            } else if (mode === 'set') {
+                area.innerHTML = `<div class="filter-group"><label>Practice Set</label><div class="filter-chips" id="value-chips">
+                    ${meta.questionSets.map((s) => `<button class="filter-chip${filterValue === s.id ? ' active' : ''}" data-value="${s.id}">${s.name}</button>`).join('')}
+                </div></div>`;
+                if (!meta.questionSets.find((s) => s.id === filterValue)) filterValue = 'exam-questions-1';
+            } else {
+                area.innerHTML = '<p style="color:var(--text-secondary);font-size:0.875rem;">60 random questions, 90-min timer, no back nav.</p>';
+            }
+
+            area.querySelectorAll('.filter-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    if (chip.dataset.preset) {
+                        const preset = meta.scenarioPresets.find((p) => p.id === chip.dataset.preset);
+                        filterValue = preset.scenarios.join(',');
+                    } else if (chip.dataset.value) {
+                        filterValue = chip.dataset.value;
+                    }
+                    area.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+                    chip.classList.add('active');
+                });
+            });
+        }
+
+        document.getElementById('mode-chips').addEventListener('click', (e) => {
+            const chip = e.target.closest('.filter-chip');
+            if (!chip) return;
+            mode = chip.dataset.mode;
+            document.querySelectorAll('#mode-chips .filter-chip').forEach((c) => c.classList.remove('active'));
+            chip.classList.add('active');
+            renderFilters();
+        });
+
+        document.getElementById('start-btn').addEventListener('click', buildSession);
+        document.getElementById('quit-btn').addEventListener('click', endSession);
+        document.getElementById('restart-btn').addEventListener('click', () => location.reload());
+        document.getElementById('next-q-btn').addEventListener('click', nextQuestion);
+
+        function buildSession() {
+            examMode = mode === 'exam';
+
+            if (examMode) {
+                const scenarioQs = allQuestions.filter((q) => q.scenarioId);
+                const shuffled = [...scenarioQs].sort(() => Math.random() - 0.5);
+                session = shuffled.slice(0, 60);
+                timeLeft = 90 * 60;
+            } else if (mode === 'domain') {
+                session = allQuestions.filter((q) => q.domain === Number(filterValue));
+            } else if (mode === 'scenario') {
+                const scenarios = filterValue.includes(',') ? filterValue.split(',') : [filterValue];
+                session = allQuestions.filter((q) => scenarios.includes(q.scenarioId));
+            } else if (mode === 'set') {
+                session = allQuestions.filter((q) => q.setId === filterValue);
+            }
+
+            session = [...session].sort(() => Math.random() - 0.5);
+            index = 0;
+            correct = 0;
+            startQuiz();
+        }
+
+        function startQuiz() {
+            document.getElementById('setup-view').style.display = 'none';
+            document.getElementById('quiz-view').style.display = 'flex';
+            document.getElementById('results-panel').style.display = 'none';
+            document.getElementById('question-panel').style.display = 'block';
+
+            if (examMode) {
+                document.getElementById('timer-display').style.display = 'block';
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    timeLeft -= 1;
+                    if (timeLeft <= 0) { clearInterval(timerInterval); showResults(); return; }
+                    const m = Math.floor(timeLeft / 60);
+                    const s = timeLeft % 60;
+                    document.getElementById('timer-display').textContent = `${m}:${String(s).padStart(2, '0')}`;
+                }, 1000);
+            }
+
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = session[index];
+            if (!q) { showResults(); return; }
+
+            document.getElementById('q-scenario').textContent = q.scenarioLabel || q.scenarioId || 'Domain Drill';
+            const domainEl = document.getElementById('q-domain');
+            if (q.domain) {
+                domainEl.textContent = `D${q.domain}`;
+                domainEl.className = `badge d${q.domain}`;
+                domainEl.hidden = false;
+            } else {
+                domainEl.hidden = true;
+            }
+            document.getElementById('q-stem').innerHTML = formatText(q.stem);
+            document.getElementById('explanation').classList.remove('visible');
+            document.getElementById('next-q-btn').style.display = 'none';
+
+            document.getElementById('q-options').innerHTML = ['A', 'B', 'C', 'D'].map((letter) => `
+                <button class="option-btn" data-letter="${letter}"><strong>${letter}.</strong> ${formatText(q.options[letter] || '')}</button>
+            `).join('');
+
+            document.getElementById('quiz-progress').innerHTML = `
+                <div class="score-row"><span>Question</span><span>${index + 1} / ${session.length}</span></div>
+                <div class="score-row"><span>Correct</span><span>${correct}</span></div>
+            `;
+
+            document.getElementById('q-options').querySelectorAll('.option-btn').forEach((btn) => {
+                btn.addEventListener('click', () => answerQuestion(btn, q));
+            });
+        }
+
+        function answerQuestion(btn, q) {
+            const letter = btn.dataset.letter;
+            const isCorrect = letter === q.correctAnswer;
+            if (isCorrect) correct += 1;
+
+            document.querySelectorAll('.option-btn').forEach((b) => {
+                b.disabled = true;
+                if (b.dataset.letter === q.correctAnswer) b.classList.add('correct');
+                else if (b === btn) b.classList.add('incorrect');
+            });
+
+            const exp = document.getElementById('explanation');
+            exp.innerHTML = `<strong>${q.correctAnswer}</strong> — ${formatText(q.explanation || '')}`;
+            exp.classList.add('visible');
+            document.getElementById('next-q-btn').style.display = 'inline-flex';
+
+            recordPracticeAttempt({
+                questionId: q.id,
+                domain: q.domain,
+                scenarioId: q.scenarioId,
+                correct: isCorrect,
+            });
+            updateScoreSidebar();
+        }
+
+        function nextQuestion() {
+            index += 1;
+            if (index >= session.length) showResults();
+            else showQuestion();
+        }
+
+        function showResults() {
+            clearInterval(timerInterval);
+            document.getElementById('question-panel').style.display = 'none';
+            document.getElementById('results-panel').style.display = 'block';
+            const pct = session.length ? Math.round((correct / session.length) * 100) : 0;
+            document.getElementById('results-summary').textContent = `${correct} / ${session.length} correct (${pct}%)`;
+            const ready = pct >= 72 ? 'Above' : 'Below';
+            document.getElementById('readiness-note').textContent =
+                `${ready} the ~72% practice estimate threshold. This is not a scaled exam score.`;
+        }
+
+        function endSession() {
+            if (confirm('End this practice session?')) showResults();
+        }
+
+        function updateScoreSidebar() {
+            const state = loadState();
+            const ds = document.getElementById('domain-scores');
+            ds.innerHTML = meta.domains.map((d) => {
+                const s = state.practice.domainScores[d.id];
+                if (!s) return `<div class="score-row"><span>D${d.id}</span><span>—</span></div>`;
+                const pct = Math.round((s.correct / s.total) * 100);
+                return `<div class="score-row"><span>D${d.id}</span><span>${pct}% (${s.correct}/${s.total})</span></div>`;
+            }).join('');
+
+            const ss = document.getElementById('scenario-scores');
+            ss.innerHTML = meta.scenarios.map((s) => {
+                const sc = state.practice.scenarioScores[s.id];
+                if (!sc) return `<div class="score-row"><span>${s.id}</span><span>—</span></div>`;
+                const pct = Math.round((sc.correct / sc.total) * 100);
+                return `<div class="score-row"><span>${s.id}</span><span>${pct}% (${sc.correct}/${sc.total})</span></div>`;
+            }).join('');
+        }
+
+        init();
+    </script>
+</body>
+</html>
